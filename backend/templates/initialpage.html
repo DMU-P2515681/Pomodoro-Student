@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <title>Login and Registration</title>
+</head>
+<body>
+    <section class="user">
+        <div class="user_options-container">
+            <div class="user_options-text">
+                <div class="user_options-unregistered">
+                    <h2 class="user_unregistered-title">Don't have a POMODORO STUDENT account?</h2>
+                    <p class="user_unregistered-text">Come on! Make an account to use <b>POMODORO STUDENT</b> now</p>
+                    <button class="user_unregistered-signup" id="signup-button">Sign up</button>
+                </div>
+
+                <div class="user_options-registered">
+                    <h2 class="user_registered-title">Have a POMODORO STUDENT account?</h2>
+                    <p class="user_registered-text">Welcome back! Happy studying!</p>
+                    <button class="user_registered-login" id="login-button">Login</button>
+                </div>
+            </div>
+
+            <div class="user_options-forms" id="user_options-forms">
+                <div class="user_forms-login">
+                    <h2 class="forms_title">Login</h2>
+                    <form class="forms_form" id="login-form" method="POST" action="{{ url_for('login') }}" novalidate>
+                        <input type="hidden" name="csrf_token" id="csrf_token_login" value="{{ login_form.csrf_token.current_token }}"> <!-- CSRF token -->                        
+                        <fieldset class="forms_fieldset">
+                            <div class="forms_field">
+                                {{ login_form.username.label(for="login_username") }}
+                                {{ login_form.username(class="forms_field-input", id="login_username") }}
+                                <div class="text-danger" id="login_username_error"></div>
+                            </div>
+                            <div class="forms_field">
+                                {{ login_form.password.label(for="login_password") }}
+                                {{ login_form.password(class="forms_field-input", id="login_password") }}
+                                <div class="text-danger" id="login_password_error"></div>
+                            </div>
+                            <div class="forms_field">
+                                {{ login_form.remember.label(for="login_remember") }}
+                                {{ login_form.remember(class="forms_field-input", id="login_remember") }}
+                            </div>
+                        </fieldset>
+                        <div class="forms_buttons">
+                            {{ login_form.submit(class="forms_buttons-action", id="login_submit") }}
+                        </div>
+                    </form>
+                </div>
+                <div class="user_forms-signup">
+                    <h2 class="forms_title">Sign Up</h2>
+                    <form class="forms_form" id="register-form" method="POST" action="{{ url_for('register') }}" novalidate>
+                        <input type="hidden" name="csrf_token" id="csrf_token_register" value="{{ registration_form.csrf_token.current_token }}"> <!-- CSRF token -->                        
+                        <fieldset class="forms_fieldset">
+                            <div class="forms_field">
+                                {{ registration_form.username.label(for="register_username") }}
+                                {{ registration_form.username(class="forms_field-input", id="register_username") }}
+                                <div class="text-danger" id="register_username_error"></div>
+                            </div>
+                            <div class="forms_field">
+                                {{ registration_form.email.label(for="register_email") }}
+                                {{ registration_form.email(class="forms_field-input", id="register_email") }}
+                                <div class="text-danger" id="register_email_error"></div>
+                            </div>
+                            <div class="forms_field">
+                                {{ registration_form.password.label(for="register_password") }}
+                                {{ registration_form.password(class="forms_field-input", id="register_password") }}
+                                <div class="text-danger" id="register_password_error"></div>
+                            </div>
+                        </fieldset>
+                        <div class="forms_buttons">
+                            {{ registration_form.submit(class="forms_buttons-action", id="register_submit") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="container mt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+            crossorigin="anonymous"></script>
+    <script>
+        // Automatically dismiss alerts after 2 seconds
+        setTimeout(function() {
+            var alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                var alertInstance = new bootstrap.Alert(alert);
+                alertInstance.close();
+            });
+        }, 2000);
+    </script>
+</body>
+</html>
