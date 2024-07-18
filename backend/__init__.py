@@ -26,7 +26,7 @@ app.config['MAX_CONTENT_LENGTH'] = 1 * 1024 * 1024
 csrf = CSRFProtect(app)
 
 from backend import views
-from backend.models import *
+from backend.models import User
 
 @app.shell_context_processor
 def make_shell_context():
