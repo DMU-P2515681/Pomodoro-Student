@@ -3,7 +3,7 @@ from .forms import LoginForm, RegistrationForm
 from .models import User
 from . import app, db
 from urllib.parse import urlsplit
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import login_user, current_user, logout_user, login_required
 
 @app.route('/', methods=['GET'])
