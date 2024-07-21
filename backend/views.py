@@ -64,6 +64,11 @@ def login():
 def main_page():
     return render_template('main.html')
 
+@app.route('/intro_page', methods=['GET'])
+@login_required
+def intro_page():
+    return render_template('intro.html')
+
 @app.route('/logout', methods=['GET'])
 @login_required
 def logout():

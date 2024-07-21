@@ -1,0 +1,30 @@
+.thebutton {
+   margin-top: 5vh;
+}
+
+.thebuttontwo {
+    margin-top: 30vh;
+}
+
+.card {
+    margin-left: 4vw;
+    width: 70vw;
+}
+
+h1{
+    text-align: center;
+    margin-top: 5vh;
+}
+
+.card-body {
+    text-align: center;
+}
+
+h2 {
+    font-size: larger;
+}
+
+.btncolour {
+    background-color: lightgreen;
+    color: black;
+}
