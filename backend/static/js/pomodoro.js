@@ -1,88 +1,250 @@
-$(document).ready(function(){
-    var countS = 25;
-    $("#session").html(countS);
-    var countB = 5;
-    $("#break").html(countB);
-    var pos = "pomodoro";
-    var countLama;
-    var posLama;
-    var count;
-    $("#stats").html(pos);
-    var clock = $(".timer").FlipClock(0, {
-      countdown: true,
+$(document).ready(function () {
+  var startButton = $("#btn-start");
+  var resetButton = $("#btn-reset");
+  var stopMusicButton = $("#btn-stop-music");
+  stopMusicButton.prop('disabled', true);
+
+  var startTime; // Initialize start time
+  var sessionModalShown = false; // Flag for session modal (once timer has counted down)
+  var stopButtonClicked = false; // Flag to check if stop button was clicked
+
+  // use this to resume session or break when user
+  // stop then resume(start) the clock
+  var sessionWasRunning = true;
+
+  var isSessionStop = true;
+  var isBreakStop = true;
+
+  var resetSession = 1500;
+  var resetBreak = 300;
+
+  // user choice of session and break time
+
+  var sessionTime = 1500;
+  var breakTime = 300;
+
+  //var sessionOverMusic = new Howl({
+      // edit this to the music you want to play
+      //src: ['music/bensound-cute.mp3'],
+      //onend: function () {
+         // stopMusicButton.prop('disabled', true);
+    //  }
+  //});//
+
+  //var breakOverMusic = new Howl({
+      // edit this to the music you want to play
+     // src: ['music/bensound-anewbeginning.mp3'],
+      //onend: function () {
+         // stopMusicButton.disabled = true;
+     // }
+  //});
+
+  var sessionClock = $('.session-clock').FlipClock(sessionTime, {
       clockFace: 'MinuteCounter',
+      countdown: true,
       autoStart: false,
+
       callbacks: {
-        interval: function(){
-          if (clock.getTime() == 0){
-            if (pos == "session"){
-              clock.setTime(countB*60);
-              clock.start();
-              pos = "break";
-              $("#stats").html(pos);
-            } else if (pos == "break"){
-              clock.setTime(countS*60);
-              clock.start();
-              pos = "session";
-              $("#stats").html(pos);
-            }
-          }        
-        }
+          interval: function () {
+              var sessionTime = sessionClock.getTime().time;
+              var currentTime = Date.now(); // Current time in milliseconds
+              var timeDifference = currentTime - startTime; // Difference in milliseconds
+              var elapsedMinutes = timeDifference / 60000; // Convert milliseconds to minutes
+
+              console.log("Elapsed minutes: " + elapsedMinutes); // Debugging
+
+              if (elapsedMinutes >= 5) {
+                  console.log("Showing modal after 5 minutes"); // Debugging
+                  $('#exampleModal').modal('show');
+                  startTime = currentTime; // Reset start time after showing the modal
+              }
+
+              if (sessionTime == 0 && !sessionModalShown) {
+                $('#exampletwoModal').modal('show'); // Trigger the new modal
+                sessionModalShown = true; // Set modal shown flag
+                  // set time again to offset the one second difference
+                  breakClock.setTime(breakTime + 1);
+                  breakClock.start();
+                  isBreakStop = false;
+
+                  isSessionStop = true;
+                  sessionWasRunning = false;
+
+                  playSessionOverMusic();
+              } else if (breakTime == 0 && isBreakStop) {
+                  // set time for display
+                  breakClock.setTime(breakTime);
+              }
+          }
       }
-    })  
-    //SESSION
-    $("#sessInc").on("click", function(){
-      if ($("#session").html() > 0){
-        countS = parseInt($("#session").html());
-        countS+=1;
-        $("#session").html(countS);
-        //clock.setTime(countS*60);
+  });
+
+  var breakClock = $('.break-clock').FlipClock(breakTime, {
+      clockFace: 'MinuteCounter',
+      countdown: true,
+      autoStart: false,
+
+      callbacks: {
+          interval: function () {
+              var breakTime = breakClock.getTime().time;
+              if (breakTime == 0) {
+                  // set time again to offset the one second difference
+                  sessionClock.setTime(sessionTime + 1);
+                  sessionClock.start();
+                  isSessionStop = false;
+                  sessionWasRunning = true;
+
+                  isBreakStop = true;
+
+                  playBreakOverMusic();
+              } else if (sessionTime == 0 && isSessionStop) {
+                  // set time for display
+                  sessionClock.setTime(sessionTime);
+              }
+          }
       }
-    });
-    $("#sessDec").on("click", function(){
-      if ($("#session").html() > 1){
-        countS = parseInt($("#session").html());
-        countS-=1;
-        $("#session").html(countS);
-        //clock.setTime(countS*60);
+  });
+
+  /* Edit Time Section */
+
+  $("#btn-reduce-session-minute").click(function () {
+      changeSessionTime(-60);
+  });
+
+  $("#btn-increase-session-minute").click(function () {
+      changeSessionTime(60);
+  });
+
+  $("#btn-reduce-session-second").click(function () {
+      changeSessionTime(-1);
+  });
+
+  $("#btn-increase-session-second").click(function () {
+      changeSessionTime(1);
+  });
+
+  function changeSessionTime(time) {
+      if ((sessionTime + time >= 0) && (sessionTime + time <= 6000)) {
+          stopAllClocks();
+          sessionTime += time;
+          sessionClock.setTime(sessionTime);
       }
-    });
-    //BREAK
-    $("#breakInc").on("click", function(){
-      if ($("#break").html() > 0){
-        countB = parseInt($("#break").html());
-        countB+=1;
-        $("#break").html(countB);
-      }    
-    });
-    $("#breakDec").on("click", function(){
-      if ($("#break").html() > 1){
-        countB = parseInt($("#break").html());
-        countB-=1;
-        $("#break").html(countB);
+  }
+
+  $("#btn-reduce-break-minute").click(function () {
+      changeBreakTime(-60);
+  });
+
+  $("#btn-increase-break-minute").click(function () {
+      changeBreakTime(60);
+  });
+
+  $("#btn-reduce-break-second").click(function () {
+      changeBreakTime(-1);
+  });
+
+  $("#btn-increase-break-second").click(function () {
+      changeBreakTime(1);
+  });
+
+  function changeBreakTime(time) {
+      if ((breakTime + time >= 0) && (breakTime + time <= 6000)) {
+          stopAllClocks();
+          breakTime += time;
+          breakClock.setTime(breakTime);
       }
-    });  
-    $("#start").on("click", function(){
-      if (count != countS || clock.getTime()==0){
-        clock.setTime(countS*60);
-        pos="session";
-        $("#stats").html(pos);
+  }
+
+  /* End Edit Time Section */
+
+  startButton.click(function () {
+      if (sessionWasRunning && isSessionStop) {
+          sessionClock.start();
+          startButton.text("Stop");
+          startTime = Date.now(); // Reset start time when starting the timer
+
+          isSessionStop = false;
+      } else if (!sessionWasRunning && isBreakStop) {
+          breakClock.start();
+          startButton.text("Stop");
+          startTime = Date.now(); // Reset start time when starting the timer
+
+          isBreakStop = false;
+          
+      } else if (!isSessionStop) {
+          sessionClock.stop();
+          $('#examplethreeModal').modal('show'); // Show modal when stopping session timer
+          stopButtonClicked = true; // Set flag for stop button clicked
+          isSessionStop = true;
+          sessionWasRunning = true;
+
+          
+      } else if (!isBreakStop) {
+          breakClock.stop();
+          startButton.text("Start");
+
+          isBreakStop = true;
+          sessionWasRunning = false;
       } else {
-        pos = posLama;
-        $("#stats").html(pos);
+
       }
-      count = countS;    
-      clock.start();    
-    });
-    $("#stop").on("click", function(){
-      clock.stop();
-      countLama = clock.getTime();
-      posLama = $("#stats").html();
-    });
-    $("#clear").on("click", function(){
-      clock.stop();
-      pos = "pomodoro";
-      $("#stats").html(pos);
-      clock.setTime(0);
-    });
+
+  });
+
+// Handle modal button actions for stopping session timer
+$("#examplethreeModal .btn-primary").click(function () {
+  console.log("Primary button clicked");
+  startButton.text("Start");
+});
+
+
+// Handle Continue Working button
+$("#examplethreeModal .btn-extra").click(function () {
+  console.log("Extra button clicked");
+  if (sessionWasRunning && isSessionStop) {
+      sessionClock.start();
+      startButton.text("Stop"); // Ensure the button text is correct
+  }
+  stopButtonClicked = false; // Reset flag
+});
+
+
+  resetButton.click(function () {
+      // stop the countdown when reset is clicked
+      stopAllClocks();
+      sessionTime = resetSession;
+      breakTime = resetBreak;
+      sessionClock.setTime(sessionTime);
+      breakClock.setTime(breakTime);
+  });
+
+  stopMusicButton.click(function () {
+      sessionOverMusic.stop();
+      breakOverMusic.stop();
+      $(this).prop("disabled", true);
+  });
+
+  function stopAllClocks() {
+      sessionClock.stop();
+      isSessionStop = true;
+      breakClock.stop();
+      isBreakStop = true;
+      startButton.text("Start");
+  }
+
+  function playSessionOverMusic() {
+      stopMusicButton.prop('disabled', false);
+      if (isSessionStop) {
+          breakOverMusic.stop();
+          sessionOverMusic.play();
+      }
+  }
+
+  function playBreakOverMusic() {
+      stopMusicButton.prop('disabled', false);
+      if (isBreakStop) {
+          sessionOverMusic.stop();
+          breakOverMusic.play();
+      }
+  }
 });

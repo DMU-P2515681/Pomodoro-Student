@@ -1,6 +1,6 @@
 import hmac
 from flask import Flask, render_template, url_for, flash, redirect, request, jsonify
-from .forms import LoginForm, RegistrationForm
+from .forms import LoginForm, RegistrationForm, ToggleActiveForm
 from .models import User
 from . import app, db
 from urllib.parse import urlsplit
@@ -64,10 +64,18 @@ def login():
 def main_page():
     return render_template('main.html')
 
-@app.route('/intro_page', methods=['GET'])
+@app.route('/intro_page', methods=['GET', 'POST'])
 @login_required
 def intro_page():
-    return render_template('intro.html')
+    form = ToggleActiveForm()
+    if form.validate_on_submit():
+        current_user.active = not current_user.active
+        db.session.commit()
+        flash('Your preference has been updated!', 'success')
+        return redirect(url_for('intro_page'))
+    return render_template('intro.html', form=form, active=current_user.active)
+
+
 
 @app.route('/logout', methods=['GET'])
 @login_required

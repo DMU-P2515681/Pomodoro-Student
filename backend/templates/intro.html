@@ -44,14 +44,25 @@
                 <div class="collapse" id="collapseExample2">
                     <div class="card card-body">
                         WHICH OF THE BUTTONS BELOW MOTIVATES YOU TO STUDY? (CHOOSE ONE)
-                        <p class="d-inline-flex gap-1">
-                            <button type="button" class="btn btn-primary btncolour" data-bs-toggle="button">MONEY</button>
-                        </p>
+                        <form method="post" action="{{ url_for('intro_page') }}">
+                            {{ form.hidden_tag() }}
+                            <button type="submit" name="submit" class="btn btn-primary btncolour {{ 'active' if active else '' }}">
+                                {{ form.submit.label.text }}  
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
+           
+    <!--<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var button = document.querySelector('button[name="submit"]');
+        button.addEventListener('click', function () {
+            button.classList.toggle('active');
+        });
+    });
+    </script>-->
+            
 
 
 
