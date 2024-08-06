@@ -8,7 +8,8 @@ class User(db.Model, UserMixin):
     username = db.Column(db.String(20), unique=True, nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
     password_hash = db.Column(db.String(128), nullable=False)
-    active = db.Column(db.Boolean, nullable=False, default=False)
+    money = db.Column(db.Boolean, nullable=False, default=False)
+    practice = db.Column(db.Boolean, nullable=False, default=False)
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password, salt_length=32)

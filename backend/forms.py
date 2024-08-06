@@ -23,7 +23,6 @@ class RegistrationForm(FlaskForm):
             raise ValidationError('That email is taken. Please choose a different one.')
         
     
-
 class LoginForm(FlaskForm):
     username = StringField('Username', validators=[DataRequired()])
     password = PasswordField('Password', validators=[DataRequired()])
@@ -32,3 +31,4 @@ class LoginForm(FlaskForm):
 
 class ToggleActiveForm(FlaskForm):
     submit = SubmitField('Money')
+    submit_practice = SubmitField('Practice')

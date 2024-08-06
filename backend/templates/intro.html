@@ -46,13 +46,17 @@
                         WHICH OF THE BUTTONS BELOW MOTIVATES YOU TO STUDY? (CHOOSE ONE)
                         <form method="post" action="{{ url_for('intro_page') }}">
                             {{ form.hidden_tag() }}
-                            <button type="submit" name="submit" class="btn btn-primary btncolour {{ 'active' if active else '' }}">
-                                {{ form.submit.label.text }}  
+                            <button type="submit" name="submit" class="btn btn-primary btncolour {{ 'active' if money else '' }}">
+                                {{ form.submit.label.text }}
+                            </button>
+                            <button type="submit" name="submit_practice" class="btn btn-primary btncolour {{ 'active' if practice else '' }}">
+                                {{ form.submit_practice.label.text }}
                             </button>
                         </form>
                     </div>
                 </div>
             </div>
+            
            
     <!--<script>
     document.addEventListener('DOMContentLoaded', function () {
