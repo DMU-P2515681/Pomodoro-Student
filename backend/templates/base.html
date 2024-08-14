@@ -16,10 +16,10 @@
             </label>
         
             <ul class="menu__box">
-                    <li><a class="menu__item" href="{{ url_for('home_page') }}">HOME</a></li>
+                    <li><a class="menu__item" href="{{ url_for('main_page') }}">HOME</a></li>
                     <li><a class="menu__item" href="{{ url_for('intro_page') }}">{{ current_user.username }}'s INTRODUCTION</a></li>
-                    <li><a class="menu__item" href="#">PENDING PAGE</a></li>
-                    <li><a class="menu__item" href="#">PENDING PAGE</a></li>
+                    <li><a class="menu__item" href="{{ url_for('log_page') }}">{{ current_user.username }}'s PRODUCTIVITY LOGS</a></li>
+                    <li><a class="menu__item" href="{{ url_for('mh_page') }}">MENTAL HEALTH</a></li>
                     <li><a class="menu__item" href="{{ url_for('logout') }}">LOGOUT {{ current_user.username }}</a></li>
             </ul>
           </div>

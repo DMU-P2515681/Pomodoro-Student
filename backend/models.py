@@ -10,6 +10,8 @@ class User(db.Model, UserMixin):
     password_hash = db.Column(db.String(128), nullable=False)
     money = db.Column(db.Boolean, nullable=False, default=False)
     practice = db.Column(db.Boolean, nullable=False, default=False)
+    logs = db.relationship('Log', backref='user', lazy=True)
+    notes = db.relationship('Notes', backref='user', lazy=True)
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password, salt_length=32)
@@ -19,6 +21,31 @@ class User(db.Model, UserMixin):
 
     def __repr__(self):
         return f"User('{self.username}', '{self.email}')"
+    
+
+class Log(db.Model, UserMixin):
+    __tablename__ = 'logs'
+    id = db.Column(db.Integer, primary_key=True)
+    task = db.Column(db.String(500), nullable=True)
+    date = db.Column(db.Date, nullable=True)
+    time_start = db.Column(db.Time, nullable=True)  # Changed to Time
+    time_end = db.Column(db.Time, nullable=True)  # Changed to Time
+    progress = db.Column(db.String(500), nullable=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+
+    def __repr__(self):
+        return f"log('{self.task}', '{self.date}' , '{self.time_start}', '{self.time_end}', '{self.progress}', '{self.User}')"
+
+
+class Notes(db.Model, UserMixin):
+    __tablename__ = 'notes'
+    id = db.Column(db.Integer, primary_key=True)
+    notes = db.Column(db.String(1000), nullable=True)
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+
+    def __repr__(self):
+        return f"log('{self.notes}')"
+    
 
 @login.user_loader
 def load_user(user_id):

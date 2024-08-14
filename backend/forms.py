@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField, BooleanField
+from wtforms import DateField, IntegerField, StringField, PasswordField, SubmitField, BooleanField, TextAreaField, TimeField
 from wtforms.validators import DataRequired, Length, Email, ValidationError
 from .models import User
 from flask_wtf.csrf import CSRFProtect
@@ -29,6 +29,17 @@ class LoginForm(FlaskForm):
     remember = BooleanField('Remember Me')
     submit = SubmitField('Login')
 
+
 class ToggleActiveForm(FlaskForm):
     submit = SubmitField('Money')
     submit_practice = SubmitField('Practice')
+
+
+class LogbookForm(FlaskForm):
+    task = TextAreaField('Task or Focus For Today')
+    date = DateField('Date of Study', format='%Y-%m-%d')
+    time_start = TimeField('Study: Start Time', format='%H:%M')
+    time_end = TimeField('Study: End Time', format='%H:%M')
+    progress = TextAreaField('Progress')
+    submit = SubmitField('Submit')
+
