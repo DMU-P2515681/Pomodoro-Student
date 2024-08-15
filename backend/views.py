@@ -1,7 +1,7 @@
 import hmac
 from flask import Flask, render_template, url_for, flash, redirect, request, jsonify
-from .forms import LogbookForm, LoginForm, RegistrationForm, ToggleActiveForm
-from .models import Log, User
+from .forms import LogbookForm, LoginForm, NoteForm, RegistrationForm, TodoForm, ToggleActiveForm
+from .models import Log, Notes, Todo, User
 from . import app, db
 from urllib.parse import urlsplit
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -97,7 +97,13 @@ def intro_page():
 @login_required
 def log_page():
     form = LogbookForm()
+    todo_form = TodoForm()
+    note_form = NoteForm()
+
     user_logs = Log.query.filter_by(user_id=current_user.id).all()
+    user_todo = Todo.query.filter_by(user_id=current_user.id).all()
+    user_note = Notes.query.filter_by(user_id=current_user.id).all()
+
     csrf_token_log = generate_csrf()
     
     if form.validate_on_submit():
@@ -114,7 +120,28 @@ def log_page():
         flash('Log entry added successfully!', 'success')
         return redirect(url_for('log_page'))
     
-    return render_template('log.html', form=form, csrf_token_log=csrf_token_log, user_logs=user_logs)
+    if note_form.validate_on_submit():
+        new_note = Notes(
+            note=note_form.note.data,
+            user_id=current_user.id
+        )
+        db.session.add(new_note)
+        db.session.commit()
+        flash('Note added successfully!', 'success')
+        return redirect(url_for('log_page'))
+
+    if todo_form.validate_on_submit():
+        new_todo = Todo(
+            todo=todo_form.task.data,
+            user_id=current_user.id
+        )
+        db.session.add(new_todo)
+        db.session.commit()
+        flash('Todo added successfully!', 'success')
+        return redirect(url_for('log_page'))
+    
+    return render_template('log.html', form=form, todo_form=todo_form, note_form=note_form, csrf_token_log=csrf_token_log, user_logs=user_logs, user_todo=user_todo, user_note=user_note)
+
 
 
 @app.route('/edit/<int:id>', methods=['GET', 'POST'])
@@ -161,6 +188,135 @@ def delete_log(id):
 
 
 
+@app.route('/note_page', methods=['GET', 'POST'])
+@login_required
+def note_page():
+    form = NoteForm()
+    
+    user_note = Notes.query.filter_by(user_id=current_user.id).all()
+    
+    if form.validate_on_submit():
+        new_note = Notes(
+            note=form.note.data,  # Adjust this to match the field name in your model
+            user_id=current_user.id
+        )
+        db.session.add(new_note)
+        db.session.commit()
+        flash('Note added successfully!', 'success')
+        return redirect(url_for('log_page'))
+    
+    return render_template('log.html', note_form=form, user_note=user_note)
+
+
+
+@app.route('/editnote/<int:id>', methods=['GET', 'POST'])
+@login_required
+def edit_note(id):
+    note = Notes.query.get_or_404(id)
+    
+    if note.user_id != current_user.id:
+        flash('You are not authorized to edit this log.', 'danger')
+        return redirect(url_for('log_page'))
+    
+    form = NoteForm(obj=note)
+    
+    if form.validate_on_submit():
+        note.note = form.note.data  # Adjust this to match the field name in your form
+        
+        db.session.commit()  
+        flash("Note updated successfully!", 'success')
+        return redirect(url_for('log_page'))
+    
+    return render_template('log.html', note_form=form, user_note=[note])
+
+
+@app.route('/deletenote/<int:id>', methods=['POST'])
+@login_required
+def delete_note(id):
+    note = Notes.query.get_or_404(id)
+    
+    if note.user_id != current_user.id:
+        flash('You are not authorized to delete this log.', 'danger')
+        return redirect(url_for('log_page'))
+    
+    db.session.delete(note)
+    db.session.commit()
+    flash('Todo deleted successfully!', 'success')
+    return redirect(url_for('log_page'))
+
+
+
+
+
+
+@app.route('/todo_page', methods=['GET', 'POST'])
+@login_required
+def todo_page():
+    form = TodoForm()
+    
+    user_todo = Todo.query.filter_by(user_id=current_user.id).all()
+    
+    if form.validate_on_submit():
+        new_todo = Todo(
+            todo=form.task.data,  # Adjust this to match the field name in your model
+            user_id=current_user.id
+        )
+        db.session.add(new_todo)
+        db.session.commit()
+        flash('Todo added successfully!', 'success')
+        return redirect(url_for('log_page'))
+    
+    return render_template('log.html', todo_form=form, user_todo=user_todo)
+
+
+@app.route('/editToDo/<int:id>', methods=['GET', 'POST'])
+@login_required
+def edit_todo(id):
+    todo = Todo.query.get_or_404(id)
+    
+    if todo.user_id != current_user.id:
+        flash('You are not authorized to edit this log.', 'danger')
+        return redirect(url_for('log_page'))
+    
+    form = TodoForm(obj=todo)
+    
+    if form.validate_on_submit():
+        todo.todo = form.task.data  # Adjust this to match the field name in your form
+        
+        db.session.commit()  
+        flash("Todo updated successfully!", 'success')
+        return redirect(url_for('log_page'))
+    
+    return render_template('log.html', todo_form=form, user_todo=[todo])
+
+
+@app.route('/deleteTodo/<int:id>', methods=['POST'])
+@login_required
+def delete_todo(id):
+    todo = Todo.query.get_or_404(id)
+    
+    if todo.user_id != current_user.id:
+        flash('You are not authorized to delete this log.', 'danger')
+        return redirect(url_for('log_page'))
+    
+    db.session.delete(todo)
+    db.session.commit()
+    flash('Todo deleted successfully!', 'success')
+    return redirect(url_for('log_page'))
+
+@app.route('/complete_task/<int:id>', methods=['POST'])
+@login_required
+def complete_task(id):
+    todo = Todo.query.get_or_404(id)
+    
+    if todo.user_id != current_user.id:
+        flash('You are not authorized to complete this task.', 'danger')
+        return redirect(url_for('log_page'))
+    
+    todo.completed = not todo.completed  # Toggle the completed status
+    db.session.commit()
+    flash('Task status updated successfully!', 'success')
+    return redirect(url_for('log_page'))
 
 
 

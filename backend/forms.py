@@ -43,3 +43,10 @@ class LogbookForm(FlaskForm):
     progress = TextAreaField('Progress')
     submit = SubmitField('Submit')
 
+class NoteForm(FlaskForm):
+    note = StringField('New Task')  # Make sure the field name matches across your form, model, and template
+    submit = SubmitField('Add Task')
+
+class TodoForm(FlaskForm):
+    task = StringField('New Task')  # Make sure the field name matches across your form, model, and template
+    submit = SubmitField('Add Task')

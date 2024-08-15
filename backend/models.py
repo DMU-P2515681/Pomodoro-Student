@@ -40,12 +40,21 @@ class Log(db.Model, UserMixin):
 class Notes(db.Model, UserMixin):
     __tablename__ = 'notes'
     id = db.Column(db.Integer, primary_key=True)
-    notes = db.Column(db.String(1000), nullable=True)
+    note = db.Column(db.String(1000), nullable=True)
     user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
 
     def __repr__(self):
         return f"log('{self.notes}')"
     
+class Todo(db.Model):
+    __tablename__ = 'todos'
+    id = db.Column(db.Integer, primary_key=True)
+    todo = db.Column(db.String(500), nullable=False)
+    completed = db.Column(db.Boolean, default=False)  # New field
+    user_id = db.Column(db.Integer, db.ForeignKey('users.id'), nullable=False)
+
+    def __repr__(self):
+        return f"todo('{self.todo}')"
 
 @login.user_loader
 def load_user(user_id):

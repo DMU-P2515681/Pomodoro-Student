@@ -14,6 +14,7 @@
         <h1>{{ current_user.username }}'s LOG BOOK</h1>
     </header>
     <main>
+    <section>
         <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newLogModal">NEW LOG</button>
 
         <div class="modal fade" id="newLogModal" tabindex="-1" aria-labelledby="newLogModalLabel" aria-hidden="true">
@@ -93,16 +94,15 @@
                     <td>{{ log.progress }}</td>
                     <td>
                         <div class="btn-group" role="group" aria-label="Edit and Delete">
-                            <!-- Edit Log Modal Trigger -->
                             <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editLogModal-{{ log.id }}">Edit</button>
                             
-                            <!-- Delete Log Modal Trigger -->
                             <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteLogModal-{{ log.id }}">Delete</button>
                         </div>
                     </td>
+        
+                      
                 </tr>
             
-                <!-- Edit Log Modal -->
                 <div class="modal fade" id="editLogModal-{{ log.id }}" tabindex="-1" aria-labelledby="editLogModalLabel-{{ log.id }}" aria-hidden="true">
                     <div class="modal-dialog modal-lg">
                         <div class="modal-content">
@@ -158,7 +158,6 @@
                     </div>
                 </div>
             
-                <!-- Delete Log Modal -->
                 <div class="modal fade" id="deleteLogModal-{{ log.id }}" tabindex="-1" aria-labelledby="deleteLogModalLabel-{{ log.id }}" aria-hidden="true">
                     <div class="modal-dialog">
                         <div class="modal-content">
@@ -182,8 +181,223 @@
                 
                 {% endfor %}
             </tbody>
-            
         </table>
+    </section>
+    <section>
+        <section>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newnoteModal">NEW NOTE</button>
+
+            <div class="modal fade" id="newnoteModal" tabindex="-1" aria-labelledby="newnoteModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="newnoteModalLabel">NEW NOTE</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form method="POST" action="{{ url_for('note_page') }}" novalidate>
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token_log }}">
+                                <div class="mb-3">
+                                    {{ note_form.note.label }}<br/>
+                                    {{ note_form.note(cols=40, rows=3, class="form-control") }}<br/>
+                                    {% for error in note_form.note.errors %}
+                                        <span style="color: red;">[{{ error }}]</span>
+                                    {% endfor %}
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    {{ note_form.submit(class="btn btn-primary") }}
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Notes</h2>
+            <table class="table table-striped table-hover table-bordered table-sm" style="width: 80%; margin: 0 auto; text-align: center;">
+                <thead>
+                    <tr>
+                        <th style="width: 30%;">Note</th>
+                        <th style="width: 10%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for note in user_note %}
+                    <tr>
+                        <td>{{ note.note }}</td>
+                        <td>
+                            <div class="btn-group" role="group" aria-label="Edit and Delete">
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editnoteModal-{{ note.id }}">Edit</button>
+                                
+                                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deletenoteModal-{{ note.id }}">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                
+                    <div class="modal fade" id="editnoteModal-{{ note.id }}" tabindex="-1" aria-labelledby="editnoteModalLabel-{{ note.id }}" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="editnoteoModalLabel-{{ note.id }}">Edit Note</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form method="POST" action="{{ url_for('edit_note', id=note.id) }}" novalidate>
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token_log }}">
+                                        <div class="mb-3">
+                                            {{ note_form.note.label }}<br/>
+                                            {{ note_form.note(cols=40, rows=3, class="form-control", id="task-{{ note.id }}") }}<br/>
+                                            {% for error in note_form.note.errors %}
+                                                <span style="color: red;">[{{ error }}]</span>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="submit" class="btn btn-primary">Save changes</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="modal fade" id="deletenoteModal-{{ note.id }}" tabindex="-1" aria-labelledby="deletenoteModalLabel-{{ note.id }}" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="deletenoteModalLabel-{{ note.id }}">Confirm Deletion</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you want to delete this note?
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <form method="POST" action="{{ url_for('delete_note', id=note.id) }}" style="display:inline;">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token_log }}">
+                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    <section>
+        <section>
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#newtodoModal">NEW TODO</button>
+
+            <div class="modal fade" id="newtodoModal" tabindex="-1" aria-labelledby="newtodoModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="newtodoModalLabel">NEW TODO</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form method="POST" action="{{ url_for('todo_page') }}" novalidate>
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token_log }}">
+                                <div class="mb-3">
+                                    {{ todo_form.task.label }}<br/>
+                                    {{ todo_form.task(cols=40, rows=3, class="form-control") }}<br/>
+                                    {% for error in todo_form.task.errors %}
+                                        <span style="color: red;">[{{ error }}]</span>
+                                    {% endfor %}
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                    {{ todo_form.submit(class="btn btn-primary") }}
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2>Todo List</h2>
+            <table class="table table-striped table-hover table-bordered table-sm" style="width: 80%; margin: 0 auto; text-align: center;">
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">Check</th>
+                        <th style="width: 30%;">Todo</th>
+                        <th style="width: 10%;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for todo in user_todo %}
+                    <tr>
+                        <td>
+                            <form method="POST" action="{{ url_for('complete_task', id=todo.id) }}" style="display:inline;">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token_log }}">
+                                <input class="form-check-input" type="checkbox" name="completed" onchange="this.form.submit()" {% if todo.completed %} checked {% endif %}>
+                            </form>
+                        </td>
+                        <td>{{ todo.todo }}</td>
+                        <td>
+                            <div class="btn-group" role="group" aria-label="Edit and Delete">
+                                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editToDoModal-{{ todo.id }}">Edit</button>
+                                
+                                <button type="button" class="btn btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteToDoModal-{{ todo.id }}">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                
+                    <div class="modal fade" id="editToDoModal-{{ todo.id }}" tabindex="-1" aria-labelledby="editToDoModalLabel-{{ todo.id }}" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h1 class="modal-title fs-5" id="editToDoModalLabel-{{ todo.id }}">Edit Todo</h1>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form method="POST" action="{{ url_for('edit_todo', id=todo.id) }}" novalidate>
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token_log }}">
+                                        <div class="mb-3">
+                                            {{ todo_form.task.label }}<br/>
+                                            {{ todo_form.task(cols=40, rows=3, class="form-control", id="task-{{ todo.id }}") }}<br/>
+                                            {% for error in todo_form.task.errors %}
+                                                <span style="color: red;">[{{ error }}]</span>
+                                            {% endfor %}
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="submit" class="btn btn-primary">Save changes</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="modal fade" id="deleteToDoModal-{{ todo.id }}" tabindex="-1" aria-labelledby="deleteToDoModalLabel-{{ todo.id }}" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="deleteToDoModalLabel-{{ todo.id }}">Confirm Deletion</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                    Are you sure you want to delete this todo?
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <form method="POST" action="{{ url_for('delete_todo', id=todo.id) }}" style="display:inline;">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token_log }}">
+                                        <button type="submit" class="btn btn-danger">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
     </main>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
