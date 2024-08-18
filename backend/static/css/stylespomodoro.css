@@ -5,10 +5,10 @@
 
 
 .modal {
-    z-index: 1050; /* Default Bootstrap z-index for modals */
+    z-index: 1050; 
   }
   .modal-backdrop {
-    z-index: 1040; /* Default Bootstrap z-index for modal backdrops */
+    z-index: 1040; 
   }
   
   html, body {
@@ -19,18 +19,18 @@
 
 .title {
     font-size: 128px;
-    font-family: 'Covered By Your Grace', cursive;
+    font-family: Arial, Helvetica, sans-serif;
     height: 200px;
     width: 250px;
     min-height: 200px;
     line-height: 200px;
-    color: #F44336;
+    color: black;
 }
 
 .clock-title {
     font-size: 64px;
-    font-family: 'Covered By Your Grace', cursive;
-    color: #F44336;
+    font-family: Arial, Helvetica, sans-serif;
+    color: black;
 }
 
 .margin-top {
@@ -42,32 +42,32 @@
         justify-content: center;
         align-items: center;
         margin-top: 7vh; 
-        gap: 10px; 
+        gap: 200px; 
     }
 
 .row.margin-top {
-    gap: 3.4vw; 
+    gap: 8.9vw; 
 }
 
 .flip-clock-divider .flip-clock-label {
     font-size: 16px;
-    font-family: 'Covered By Your Grace', cursive;
-    color: #F44336;
+    font-family: Arial, Helvetica, sans-serif;
+    color: black;
 }
 
 .flip-clock-wrapper ul {
-    background: #F44336;
+    background: black;
 }
 
 .flip-clock-wrapper ul li a div.up:after {
-    background-color: #F44336;
-    background-color: rgba(0, 0, 0, 0.4);
+    background-color: darkgrey;;
+    background-color: darkgrey;
 }
 
 .flip-clock-wrapper ul li a div div.inn {
     color: #fff;
     text-shadow: 0 1px 1px #555;
-    background-color: #F44336;
+    background-color: darkgrey;
 }
 
 .session-clock, .break-clock {
@@ -79,7 +79,7 @@
     width: 64px;
     font-size: 36px;
     color: white;
-    background: #F44336;
+    background: darkgrey;;
 }
 
 .margin-right {
@@ -90,35 +90,35 @@
     width: 225px;
     font-size: 36px;
     color: white;
-    background: #F44336;
-    font-family: 'Covered By Your Grace', cursive;
+    background: darkgrey;;
+    font-family: Arial, Helvetica, sans-serif;
     margin: 10px 0;
 }
 
 .btn-main:hover {
     color: white !important;
-    background: #d32f2f !important; /* A darker red on hover */
+    background: lightblue !important; 
 }
 
 .btn-main:focus {
     color: white !important;
     outline: none;
-    background: #c62828 !important; /* A different shade of red on focus */
+    background: lightblue !important; 
 }
 
 .btn-edit:hover {
     color: white !important;
-    background: #d32f2f !important; /* A darker red on hover */
+    background: lightblue!important;
 }
 
 .btn-edit:focus {
     color: white !important;
     outline: none;
-    background: #c62828 !important; /* A different shade of red on focus */
+    background: lightblue !important; 
 }
 
 #credit{
     font-size: 32px;
-    color: #F44336;
+    color: lightblue;
     font-family: 'Covered By Your Grace', cursive;
 }

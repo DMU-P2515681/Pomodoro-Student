@@ -23,21 +23,21 @@ $(document).ready(function () {
   var sessionTime = 1500;
   var breakTime = 300;
 
-  //var sessionOverMusic = new Howl({
-      // edit this to the music you want to play
-      //src: ['music/bensound-cute.mp3'],
-      //onend: function () {
-         // stopMusicButton.prop('disabled', true);
-    //  }
-  //});//
+  var sessionOverMusic = new Howl({
+       //edit this to the music you want to play
+      src: ['static/music/sessionsound.mp3'],
+      onend: function () {
+          stopMusicButton.prop('disabled', true);
+      }
+  });
 
-  //var breakOverMusic = new Howl({
+  var breakOverMusic = new Howl({
       // edit this to the music you want to play
-     // src: ['music/bensound-anewbeginning.mp3'],
-      //onend: function () {
-         // stopMusicButton.disabled = true;
-     // }
-  //});
+      src: ['static/music/sessionsound.mp3'],
+      onend: function () {
+         stopMusicButton.disabled = true;
+      }
+  });
 
   var sessionClock = $('.session-clock').FlipClock(sessionTime, {
       clockFace: 'MinuteCounter',

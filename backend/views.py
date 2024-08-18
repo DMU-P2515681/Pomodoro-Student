@@ -35,7 +35,7 @@ def register():
             db.session.commit()
             login_user(new_user)  # Log in the user immediately after registration
             flash(f'Registration for {form.username.data} received', 'success')
-            return redirect(url_for('main_page'))
+            return redirect(url_for('main_page', show_modal=True))
         except Exception as e:
             db.session.rollback()
             if User.query.filter_by(username=form.username.data).first():
@@ -71,7 +71,8 @@ def login():
 @app.route('/main_page', methods=['GET'])
 @login_required
 def main_page():
-    return render_template('main.html')
+    show_modal = request.args.get('show_modal', 'false').lower() == 'true'
+    return render_template('main.html', show_modal=show_modal)
 
 @app.route('/intro_page', methods=['GET', 'POST'])
 @login_required
@@ -147,36 +148,44 @@ def log_page():
 @app.route('/edit/<int:id>', methods=['GET', 'POST'])
 @login_required
 def edit_page(id):
-    log = Log.query.get_or_404(id)  # Retrieve the log by ID
+    log = Log.query.get_or_404(id)  
     
-    # Ensure the log belongs to the current user
     if log.user_id != current_user.id:
         flash('You are not authorized to edit this log.', 'danger')
         return redirect(url_for('log_page'))
     
-    form = LogbookForm(obj=log)  # Populate the form with the existing log data
+    form = LogbookForm()
+    todo_form = TodoForm()
+    note_form = NoteForm()
 
-    if form.validate_on_submit():
-        # Update the existing log with the form data
-        log.task = form.task.data
-        log.date = form.date.data
-        log.time_start = form.time_start.data
-        log.time_end = form.time_end.data
-        log.progress = form.progress.data
-        
-        db.session.commit()  # Save the changes to the database
-        flash("Log updated successfully!", "success")
-        return redirect(url_for('log_page'))
-
+    if request.method == 'POST':
+        if form.task.data or form.date.data or form.time_start.data or form.time_end.data or form.progress.data:
+            if form.task.data:
+                log.task = form.task.data
+            if form.date.data:
+                log.date = form.date.data
+            if form.time_start.data:
+                log.time_start = form.time_start.data
+            if form.time_end.data:
+                log.time_end = form.time_end.data
+            if form.progress.data:
+                log.progress = form.progress.data
+            
+            db.session.commit()  
+            flash("Log updated successfully!", "success")
+            return redirect(url_for('log_page'))
+        else:
+            flash("No updates made as no fields were provided.", "warning")
+    
     csrf_token_log = generate_csrf()
-    return render_template('log.html', form=form, csrf_token_log=csrf_token_log, user_logs=[log])
+    return render_template('log.html', form=form, todo_form=todo_form, note_form=note_form, csrf_token_log=csrf_token_log, user_logs=[log])
+
 
 @app.route('/delete/<int:id>', methods=['POST'])
 @login_required
 def delete_log(id):
     log = Log.query.get_or_404(id)
     
-    # Ensure the log belongs to the current user
     if log.user_id != current_user.id:
         flash('You are not authorized to delete this log.', 'danger')
         return redirect(url_for('log_page'))

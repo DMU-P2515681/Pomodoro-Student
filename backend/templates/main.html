@@ -7,17 +7,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+      <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.0.0-beta.2/css/bootstrap.css">-->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:100,300,400,500,700">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flipclock/0.7.8/flipclock.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/stylespomodoro.css') }}">
+    <link rel="stylesheet" href="static/css/music.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <title>Main Page</title>
     <style>
         h1 {
             text-align: center;
         }
+
+        #modalTrigger {
+            position: absolute;
+    top: 83%;
+    left: 42.6%;
+        }
     </style>
 </head>
 <body id="body">
     <main>
+
+            
         <div class="container mt-4">
             {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
@@ -133,12 +146,126 @@
             </div>
         </div>
 
+<!-- Modal Trigger Button -->
+<button type="button" class="btn btn-primary" id="modalTrigger" data-bs-toggle="modal" data-bs-target="#welcomeModal">
+    Welcome to Pomodoro Student
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="welcomeModal" tabindex="-1" aria-labelledby="welcomeModalLabel" aria-hidden="true" role="dialog">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-4" id="welcomeModalLabel">Welcome!</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Welcome to our platform! We're glad to have you here.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Thank you!</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</section>
+
+<div class="main">
+    <!-- top section -->
+    <div class="top_section">
+  		<h5>Audio Player&nbsp;&nbsp;<i class="fa fa-headphones" aria-hidden="true"></i></h5>
+  	</div>
+
+
+  <div class="tracks">
+    
+    <!-- list of song will add here from 'song_list.js' file -->
+
+    <!-- small music player -->
+    <div class="small_music_player">
+    	<div class="s_player_img">
+    		<div class="playing_img">
+    			<img src="static/images/1.jpg" alt="">
+    		</div>
+    	
+           <!-- wave animation part -->
+    	   <div class="wave_animation">
+			 <li></li>
+			 <li></li>
+			 <li></li>
+			 <li></li>
+			 <li></li>
+	       </div>
+	    </div>
+
+    	<div class="song_detail">
+    		<p id="song_name">Make Me Move</p>
+    		<p id="artist_name">NoCopyrightSounds [NCS]</p>
+    	</div>
+    	<i class="fa fa-chevron-up" aria-hidden="true" id="up_player"></i>
+    </div>
+
+
+    <!--  popup music player part -->
+    <div class="popup_music_player">
+         <div class="top">
+    	    <p>Now Playing</p>
+    	    <i class="fa fa-chevron-down" aria-hidden="true" id="down_player"></i>
+        </div>
+        
+       <div class="song_img">
+          <img src="static/images/1.jpg" alt="">
+       </div>
+
+       <div class="song_description">
+          <h3 id="current_track_name">Make Me Move</h3>
+          <p id="current_singer_name">NoCopyrightSounds [NCS]</p>
+       </div>
+
+       <div class="controlls">
+    	 <div class="progress_part">
+    		<input type="range" min="0" max="100" value="0" id="slider" onchange="change_duration()">
+    		<div class="durations">
+    			<p id="current_duration">0:00</p>
+    		    <p id="total_duration">0:00</p>
+    		</div>
+
+       </div>
+    		
+        <!-- controlls btn's -->
+        <div class="controlls_btns">
+			<button id="backward_btn"><i class="fa fa-step-backward" aria-hidden="true"></i></button>
+			<button id="play_pause_btn"><i class="fa fa-play" aria-hidden="true"></i></button>
+			<button id="forward_btn"><i class="fa fa-step-forward" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+</div>
+
+
     </main>
+    <script src="static/js/songs.js"></script>
+    <script src="static/js/music.js"></script>
+
+    <!-- Script to auto-trigger the modal -->
+{% if show_modal %}
+<script>
+    window.onload = function() {
+        var triggerButton = document.getElementById('modalTrigger');
+        if (triggerButton) {
+            triggerButton.click();
+        }
+    };
+</script>
+{% endif %}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.0.1/howler.core.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/flipclock/0.7.8/flipclock.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="{{ url_for('static', filename='js/pomodoro.js') }}"></script>
+
     <script>
         // Automatically dismiss alerts after 2 seconds
         setTimeout(function() {
@@ -159,31 +286,47 @@
         //});
 
         function fetchRandomQuote() {
-            fetch("{{ url_for('random_quote') }}")
-                .then(response => response.json())
-                .then(data => {
-                    document.getElementById('modal-quote').innerText = data.quote;
-                    document.getElementById('modal-quote2').innerText = data.quotetwo;
-                    document.getElementById('modal-quote3').innerText = data.quotethree;
-                });
-        }
-
-        // Add event listener to show the modal and fetch a new quote each time the modal is shown
-        var examplethreeModal = document.getElementById('examplethreeModal');
-        examplethreeModal.addEventListener('show.bs.modal', function (event) {
-            fetchRandomQuote();
+    fetch("{{ url_for('random_quote') }}")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('modal-quote').innerText = data.quote;
         });
+}
 
-        var exampletwoModal = document.getElementById('exampletwoModal');
-        exampletwoModal.addEventListener('show.bs.modal', function (event) {
-            fetchRandomQuoteTwo();
+function fetchRandomQuoteTwo() {
+    fetch("{{ url_for('random_quote') }}")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('modal-quote2').innerText = data.quotetwo;
         });
+}
 
-        var exampleModal = document.getElementById('exampleModal');
-        exampleModal.addEventListener('show.bs.modal', function (event) {
-            fetchRandomQuoteThree();
+function fetchRandomQuoteThree() {
+    fetch("{{ url_for('random_quote') }}")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('modal-quote3').innerText = data.quotethree;
         });
+}
+
+// Add event listener to show the modal and fetch a new quote each time the modal is shown
+var examplethreeModal = document.getElementById('examplethreeModal');
+examplethreeModal.addEventListener('show.bs.modal', function (event) {
+    fetchRandomQuote();
+});
+
+var exampletwoModal = document.getElementById('exampletwoModal');
+exampletwoModal.addEventListener('show.bs.modal', function (event) {
+    fetchRandomQuoteTwo();
+});
+
+var exampleModal = document.getElementById('exampleModal');
+exampleModal.addEventListener('show.bs.modal', function (event) {
+    fetchRandomQuoteThree();
+});
+
     </script>
+
 </body>
 </html>
 {% endblock %}
