@@ -22,7 +22,7 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 app.config['UPLOAD_FOLDER'] = os.path.join(basedir, 'data', 'uploads')
 app.config['MAX_CONTENT_LENGTH'] = 1 * 1024 * 1024
-uri = 'postgres://u1dvfrsfum5iuf:p987818e06aa6fafe077742483b3bb508dac2c7649fe7134867a667adb6ca5ead@cah8ha8ra8h8i7.cluster-czz5s0kz4scl.eu-west-1.rds.amazonaws.com:5432/de38i31u3j1s77'
+
 csrf = CSRFProtect(app)
 
 from backend import views
