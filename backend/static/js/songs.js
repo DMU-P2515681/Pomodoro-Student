@@ -1,39 +1,39 @@
 let All_song = [
     {
-        name: "Make Me Move",
+        name: "Tchaikovsky - The Seasons",
         path: "/static/music/1.mp3",
         img: "/static/images/1.jpg",
-        singer: "NoCopyrightSounds [NCS]"
+        singer: "GregorQuendel"
       },
       {
-        name: "Beauz & Jvna - Crazy",
+        name: "Nature Ambience",
         path: "/static/music/2.mp3",
         img: "/static/images/2.jpg",
-        singer: "NoCopyrightSounds"
+        singer: "INNORECORDS"
       },
     {
-      name: "Skydive -Loxbeats",
+      name: "Piano Music",
       path: "static/music/3.mp3",
       img: "/static/images/3.jpg",
-      singer: "Audio Library"
+      singer: "Migfus20"
     },
     {
-      name: "Shahed -Indian Fusion",
+      name: "Soft Hip Hop",
       path: "static/music/4.mp3",
       img: "/static/images/4.jpg",
-      singer: "imshahed"
+      singer: "shortiefoeva2"
     },
     {
-      name: "Syn Cole - Feel Good",
-      path: "static/music/5.mp3",
+      name: "Jazz",
+      path: "static/music/5.wav",
       img: "/static/images/5.jpg",
-      singer: "NoCopyrightSounds"
+      singer: "kevp888"
     },
     {
-     name: "Yusuf Alev - Yoros",
+     name: "Ransom (ft. Mary Sweet)",
      path: "static/music/6.mp3",
      img: "/static/images/6.jpg",
-     singer: "Magic Free Release"
+     singer: "Jade Key"
     }
  ];
  
