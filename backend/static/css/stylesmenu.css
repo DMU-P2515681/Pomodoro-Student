@@ -17,31 +17,48 @@
 }
 .menu__btn {
   position: fixed;
-  top: 60px;
-  left: 30px;
-  width: 40px; 
-  height: 80px;
+  top: 20px;
+  left: 25px;
+  width: 50px; /* Set a square dimension */
+  height: 50px;
   cursor: pointer;
   z-index: 999;
+  background-color: #ffb700; /* Background color */
+  border-radius: 8px; /* Rounded corners */
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, .3); /* Shadow effect */
+  display: flex; /* Flexbox for centering */
+  align-items: center; /* Center vertically */
+  justify-content: center; /* Center horizontally */
 }
-.menu__btn > span,
-.menu__btn > span::before,
-.menu__btn > span::after {
+
+.menu__btn > span {
   display: block;
-  position: absolute;
-  width: 100%;
-  height: 4px; 
-  background-color: #616161;
+  width: 25px;  /* Adjusted width of the hamburger lines */
+  height: 3px;  /* Adjusted height of the hamburger lines */
+  background-color: #333; /* Dark color for contrast */
+  position: relative;
   transition-duration: .25s;
 }
-.menu__btn > span::before {
-  content: '';
-  top: -12px; 
-}
+
+.menu__btn > span::before,
 .menu__btn > span::after {
   content: '';
-  top: 12px; 
+  display: block;
+  width: 100%; /* Same width as the main line */
+  height: 3px;  /* Same height as the main line */
+  background-color: #333; /* Same color as the main line */
+  position: absolute;
+  transition-duration: .25s;
 }
+
+.menu__btn > span::before {
+  top: -8px; /* Position above the main line */
+}
+
+.menu__btn > span::after {
+  top: 8px; /* Position below the main line */
+}
+
 .menu__box {
   display: block;
   position: fixed;
@@ -52,21 +69,48 @@
   margin: 0;
   padding: 80px 0;
   list-style: none;
-  background-color: #ECEFF1;
+  background-color: #ff5a5a;
   box-shadow: 2px 2px 6px rgba(0, 0, 0, .4);
   transition-duration: .25s;
   z-index: 998; /* Ensure it's just below the menu button */
 }
-.menu__item {
+.menu__item1,
+.menu__item2,
+.menu__item3,
+.menu__item4,
+.menu__item5,
+.menu__item6 {
   display: block;
   padding: 12px 24px;
-  color: #333;
+  color: #ffffff;
   font-family: 'Roboto', sans-serif;
   font-size: 20px;
   font-weight: 600;
   text-decoration: none;
   transition-duration: .25s;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3); /* Add a subtle border as a divider */
 }
-.menu__item:hover {
-  background-color: #CFD8DC;
+
+.menu__item1:hover {
+  background-color: #ff2600;
+}
+
+.menu__item2:hover {
+  background-color: #ff8000;
+}
+
+.menu__item3:hover {
+  background-color: #ffe100;
+}
+
+.menu__item4:hover {
+  background-color: #ffe100;
+}
+
+.menu__item5:hover {
+  background-color: #0be000;
+}
+
+.menu__item6:hover {
+  background-color: #00ffe1;
 }

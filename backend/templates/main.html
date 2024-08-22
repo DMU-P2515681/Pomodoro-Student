@@ -25,6 +25,31 @@
     top: 83%;
     left: 42.6%;
         }
+
+        .hero2-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    }
+    .hero2-title {
+    padding: 1vw 2vw;
+    font-size: 2vw;
+    text-shadow: 2px 0 #b9b6b6, -2px 0 #b9b6b6, 0 2px #b9b6b6, 0 -2px #b9b6b6,
+           1px 1px #b9b6b6, -1px -1px #b9b6b6, 1px -1px #b9b6b6, -1px 1px #b9b6b6;
+    border: 5px solid rgb(255, 0, 0);
+    border-radius: 25px;
+    font-weight: bold;
+    font-family: "PT Sans"
+    
+    }
+    
+    
+    @media only screen and (orientation:portrait) {
+    .hero2-container {
+      height: 50vh;
+    }
+    }
     </style>
 </head>
 <body id="body">
@@ -42,7 +67,10 @@
             {% endif %}
             {% endwith %}
         </div>
-        <h1>{{ current_user.username }}'s Pomodoro Student Account</h1>
+        <div class="hero2-container">
+            <h1 class="text-body-emphasis hero2-title">{{ current_user.username }}'s Pomodoro Student Account</h1>
+          </div>
+    
         <div class="container text-center">
             <div class="row margin-top">
                 <div class="col-md-3 col-md-offset-3 col-xs-6">

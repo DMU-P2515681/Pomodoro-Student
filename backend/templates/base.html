@@ -44,13 +44,13 @@
             </label>
         
             <ul class="menu__box">
-                    <li><a class="menu__item" href="{{ url_for('main_page') }}">HOME</a></li>
-                    <li><a class="menu__item" href="{{ url_for('intro_page') }}">{{ current_user.username }}'s INTRODUCTION</a></li>
-                    <li><a class="menu__item" href="{{ url_for('log_page') }}">{{ current_user.username }}'s PRODUCTIVITY LOGS</a></li>
-                    <li><a class="menu__item" href="{{ url_for('mh_page') }}">MENTAL HEALTH</a></li>
-                    <li><a class="menu__item" href="{{ url_for('logout') }}">LOGOUT {{ current_user.username }}</a></li>
+                    <li><a class="menu__item1" href="{{ url_for('main_page') }}">HOME</a></li>
+                    <li><a class="menu__item2" href="{{ url_for('intro_page') }}">{{ current_user.username }}'s INTRODUCTION</a></li>
+                    <li><a class="menu__item3" href="{{ url_for('log_page') }}">{{ current_user.username }}'s PRODUCTIVITY LOGS</a></li>
+                    <li><a class="menu__item4" href="{{ url_for('mh_page') }}">MENTAL HEALTH</a></li>
+                    <li><a class="menu__item5" href="{{ url_for('logout') }}">LOGOUT {{ current_user.username }}</a></li>
                     <li><body data-bs-theme="light">
-                      <div class="form-check form-switch mx-4">
+                      <div class="form-check form-switch mx-4 menu__item6">
                         <input
                           class="form-check-input p-2"
                           type="checkbox"
