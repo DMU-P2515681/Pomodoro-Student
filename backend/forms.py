@@ -48,7 +48,7 @@ class ToggleActiveForm(FlaskForm):
     submit_selfmotivation = SubmitField('Self Motivation')
     submit_selflearning = SubmitField('Self Motivation')
     submit_satisfaction = SubmitField('Satisfaction')
-    submit_selfcompassion = SubmitField('Satisfaction')
+    submit_selfcompassion = SubmitField('Self Compassion')
     submit_mixture2 = SubmitField('Mixture')
 
 

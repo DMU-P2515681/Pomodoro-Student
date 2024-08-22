@@ -635,6 +635,139 @@ def random_quote():
             mixture_encourage_quotes = [line.strip() for line in file]
             quotethree = random.choice(mixture_encourage_quotes)  # Ensure random quote selection
 
+    if current_user.loveofsubject: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_loveofsubject = os.path.join(os.path.dirname(__file__), 'data/loveofsubjectstop.txt')
+        with open(file_path_loveofsubject, 'r') as file:
+            loveofsubject_quotes = [line.strip() for line in file]
+            quote = random.choice(loveofsubject_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_loveofsubject_success = os.path.join(os.path.dirname(__file__), 'data/loveofsubjectsuccess.txt')
+        with open(file_path_loveofsubject_success, 'r') as file:
+            loveofsubject_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(loveofsubject_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_loveofsubject_encourage = os.path.join(os.path.dirname(__file__), 'data/loveofsubjectencourage.txt')
+        with open(file_path_loveofsubject_encourage, 'r') as file:
+            loveofsubject_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(loveofsubject_encourage_quotes)  # Ensure random quote selection
+
+    if current_user.enjoyment: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_enjoyment = os.path.join(os.path.dirname(__file__), 'data/enjoymentstop.txt')
+        with open(file_path_enjoyment, 'r') as file:
+            enjoyment_quotes = [line.strip() for line in file]
+            quote = random.choice(enjoyment_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_enjoyment_success = os.path.join(os.path.dirname(__file__), 'data/enjoymentsuccess.txt')
+        with open(file_path_enjoyment_success, 'r') as file:
+            enjoyment_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(enjoyment_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_enjoyment_encourage = os.path.join(os.path.dirname(__file__), 'data/enjoymentencourage.txt')
+        with open(file_path_enjoyment_encourage, 'r') as file:
+           enjoyment_encourage_quotes = [line.strip() for line in file]
+           quotethree = random.choice(enjoyment_encourage_quotes)  # Ensure random quote selection
+    
+    if current_user.selfmotivation: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_selfmotivation = os.path.join(os.path.dirname(__file__), 'data/selfmotivationstop.txt')
+        with open(file_path_selfmotivation, 'r') as file:
+            selfmotivation_quotes = [line.strip() for line in file]
+            quote = random.choice(selfmotivation_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_selfmotivation_success = os.path.join(os.path.dirname(__file__), 'data/selfmotivationsuccess.txt')
+        with open(file_path_selfmotivation_success, 'r') as file:
+            selfmotivation_mixture_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(selfmotivation_mixture_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_selfmotivation_encourage = os.path.join(os.path.dirname(__file__), 'data/selfmotivationencourage.txt')
+        with open(file_path_selfmotivation_encourage, 'r') as file:
+            selfmotivation_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(selfmotivation_encourage_quotes)  # Ensure random quote selection
+
+    if current_user.selflearning: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_selflearning = os.path.join(os.path.dirname(__file__), 'data/selflearningstop.txt')
+        with open(file_path_selflearning, 'r') as file:
+            selflearning_quotes = [line.strip() for line in file]
+            quote = random.choice(selflearning_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_selflearning_success = os.path.join(os.path.dirname(__file__), 'data/selflearningsuccess.txt')
+        with open(file_path_selflearning_success, 'r') as file:
+            selflearning_mixture_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(selflearning_mixture_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_selflearning_encourage = os.path.join(os.path.dirname(__file__), 'data/selflearningencourage.txt')
+        with open(file_path_selflearning_encourage, 'r') as file:
+            selflearning_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(selflearning_encourage_quotes)  # Ensure random quote selection
+
+    if current_user.satisfaction: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_satisfaction = os.path.join(os.path.dirname(__file__), 'data/satisfactionstop.txt')
+        with open(file_path_satisfaction, 'r') as file:
+            satisfaction_quotes = [line.strip() for line in file]
+            quote = random.choice(satisfaction_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_satisfaction_success = os.path.join(os.path.dirname(__file__), 'data/satisfactionsuccess.txt')
+        with open(file_path_satisfaction_success, 'r') as file:
+            satisfaction_mixture_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(satisfaction_mixture_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_satisfaction_encourage = os.path.join(os.path.dirname(__file__), 'data/satisfactionencourage.txt')
+        with open(file_path_satisfaction_encourage, 'r') as file:
+            satisfaction_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(satisfaction_encourage_quotes)  # Ensure random quote selection
+    
+    if current_user.selfcompassion: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_selfcompassion = os.path.join(os.path.dirname(__file__), 'data/selfcompassionstop.txt')
+        with open(file_path_selfcompassion, 'r') as file:
+            selfcompassion_quotes = [line.strip() for line in file]
+            quote = random.choice(selfcompassion_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_selfcompassion_success = os.path.join(os.path.dirname(__file__), 'data/selfcompassionsuccess.txt')
+        with open(file_path_selfcompassion_success, 'r') as file:
+            selfcompassion_mixture_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(selfcompassion_mixture_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_selfcompassion_encourage = os.path.join(os.path.dirname(__file__), 'data/selfcompassionencourage.txt')
+        with open(file_path_selfcompassion_encourage, 'r') as file:
+            selfcompassion_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(selfcompassion_encourage_quotes)  # Ensure random quote selection
+
+    if current_user.mixture2: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_mixture2 = os.path.join(os.path.dirname(__file__), 'data/mixture2stop.txt')
+        with open(file_path_mixture2, 'r') as file:
+            mixture2_quotes = [line.strip() for line in file]
+            quote = random.choice(mixture2_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_mixture2_success = os.path.join(os.path.dirname(__file__), 'data/mixture2success.txt')
+        with open(file_path_mixture2_success, 'r') as file:
+            shopping_mixture2_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(shopping_mixture2_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_mixture2_encourage = os.path.join(os.path.dirname(__file__), 'data/mixture2encourage.txt')
+        with open(file_path_mixture2_encourage, 'r') as file:
+            mixture2_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(mixture2_encourage_quotes)  # Ensure random quote selection
+
     return jsonify({'quote': quote, 'quotetwo': quotetwo, 'quotethree': quotethree})
 
 if __name__ == '__main__':
