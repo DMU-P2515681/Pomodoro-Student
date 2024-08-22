@@ -1,3 +1,6 @@
 Your grade is your pathway to money!
 In your break, why not research "how to save?"
 Reminder to treat yourself to something expensive!
+Spend a little bit of money as a reward at the end of your session!
+Hello {{ current_user.username }}! I can't wait for you to get that high paying job you've worked incredibly hard for!
+Popping in to say, with your salary, dinner is on you! Yay!

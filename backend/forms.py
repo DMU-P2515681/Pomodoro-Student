@@ -32,7 +32,25 @@ class LoginForm(FlaskForm):
 
 class ToggleActiveForm(FlaskForm):
     submit = SubmitField('Money')
-    submit_practice = SubmitField('Practice')
+    submit_treats = SubmitField('Treats')
+    submit_shopping = SubmitField('Shopping')
+    submit_ltgoals = SubmitField('Long Term Goals')
+    submit_futureplans = SubmitField('Future Plans')
+    submit_rewards = SubmitField('Rewards')
+    submit_grades = SubmitField('Grades')
+    submit_notfailing = SubmitField('Not failing')
+    submit_deadlines = SubmitField('Deadlines')
+    submit_competition = SubmitField('Competition')
+    submit_recognition = SubmitField('Recognition')
+    submit_mixture = SubmitField('Mixture')
+    submit_loveofsubject = SubmitField('Love of Subject')
+    submit_enjoyment = SubmitField('Enjoyment')
+    submit_selfmotivation = SubmitField('Self Motivation')
+    submit_selflearning = SubmitField('Self Motivation')
+    submit_satisfaction = SubmitField('Satisfaction')
+    submit_selfcompassion = SubmitField('Satisfaction')
+    submit_mixture2 = SubmitField('Mixture')
+
 
 
 class LogbookForm(FlaskForm):

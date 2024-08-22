@@ -1,0 +1,4 @@
+Few! Had me worried there! You won't fail.
+You did it! I can't wait to see you pass!
+Well done {{ current_user.username }}! You won't pass..you'll soar!
+Another session complete! You're destined to succeed!

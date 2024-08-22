@@ -1,3 +1,6 @@
 Congratulations! 
 You're one step closer to being rich!
 Well done! The knowledge you've learnt will guarantee financial success!
+Money! Money! Money!
+Amazing {{ current_user.username }}! Knowledge = power = money!
+Good session. Financially free people have amazing self discipline! 

@@ -1,0 +1,4 @@
+Hello! Before you mind starts wandering, let it wander to the future of viewing your amazing grades.
+I can't wait to see your powerful grades. Keep studying to obtain them.
+I know your grades get you through your studies. You'll be so proud you worked hard!
+Hello {{ current_user.username }}. Your LinkedIn is going to look powerful with your shiny high grades!

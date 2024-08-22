@@ -28,7 +28,7 @@ def register():
         logout_user()
     form = RegistrationForm()
     if form.validate_on_submit():
-        new_user = User(username=form.username.data, email=form.email.data,
+        new_user = User(id=random.randint(1000,1000000), username=form.username.data, email=form.email.data,
                         password_hash=generate_password_hash(form.password.data))
         db.session.add(new_user)
         try:
@@ -37,13 +37,13 @@ def register():
             flash(f'Registration for {form.username.data} received', 'success')
             return redirect(url_for('main_page', show_modal=True))
         except Exception as e:
-            db.session.rollback()
-            if User.query.filter_by(username=form.username.data).first():
-                form.username.errors.append('This username is already taken. Please choose another')
-            if User.query.filter_by(email=form.email.data).first():
-                form.email.errors.append('This email address is already registered. Please choose another')
-            flash(f'Registration failed', 'danger')
-            return redirect(url_for('home_page'))
+             db.session.rollback()
+        if User.query.filter_by(username=form.username.data).first():
+             form.username.errors.append('This username is already taken. Please choose another')
+        if User.query.filter_by(email=form.email.data).first():
+             form.email.errors.append('This email address is already registered. Please choose another')
+        flash(f'Registration failed', 'danger')
+        return redirect(url_for('home_page'))
     else:
         flash('Invalid form submission', 'danger')
         return redirect(url_for('home_page'))
@@ -80,19 +80,76 @@ def intro_page():
     form = ToggleActiveForm()
 
     if form.validate_on_submit():
+        # Reset all preferences to False
+        current_user.money = False
+        current_user.treats = False
+        current_user.shopping = False
+        current_user.ltgoals = False
+        current_user.futureplans = False
+        current_user.rewards = False
+        current_user.grades = False
+        current_user.notfailing = False
+        current_user.deadlines = False
+        current_user.competition = False
+        current_user.recognition = False
+        current_user.mixture = False
+        current_user.loveofsubject = False
+        current_user.enjoyment = False
+        current_user.selfmotivation = False
+        current_user.selflearning = False
+        current_user.satisfaction = False
+        current_user.selfcompassion = False
+        current_user.mixture2 = False
+
+        # Set the selected preference to True
         if 'submit' in request.form:
-            current_user.money = not current_user.money
-            if current_user.money:
-                current_user.practice = False  # Ensure practice is deactivated
-        elif 'submit_practice' in request.form:
-            current_user.practice = not current_user.practice
-            if current_user.practice:
-                current_user.money = False  # Ensure money is deactivated
+            current_user.money = True
+        elif 'submit_treats' in request.form:
+            current_user.treats = True
+        elif 'submit_shopping' in request.form:
+            current_user.shopping = True
+        elif 'submit_ltgoals' in request.form:
+            current_user.ltgoals = True
+        elif 'submit_futureplans' in request.form:
+            current_user.futureplans = True
+        elif 'submit_rewards' in request.form:
+            current_user.rewards = True
+        elif 'submit_grades' in request.form:
+            current_user.grades = True
+        elif 'submit_notfailing' in request.form:
+            current_user.notfailing = True
+        elif 'submit_deadlines' in request.form:
+            current_user.deadlines = True
+        elif 'submit_competition' in request.form:
+            current_user.competition = True
+        elif 'submit_recognition' in request.form:
+            current_user.recognition = True
+        elif 'submit_mixture' in request.form:
+            current_user.mixture = True
+        elif 'submit_loveofsubject' in request.form:
+            current_user.loveofsubject = True
+        elif 'submit_enjoyment' in request.form:
+            current_user.enjoyment= True
+        elif 'submit_selfmotivation' in request.form:
+            current_user.selfmotivation = True
+        elif 'submit_selflearning' in request.form:
+            current_user.selflearning = True
+        elif 'submit_satisfaction' in request.form:
+            current_user.satisfaction = True
+        elif 'submit_selfcompassion' in request.form:
+            current_user.selfcompassion = True
+        elif 'submit_mixture2' in request.form:
+            current_user.mixture2 = True
+        
         db.session.commit()
         flash('Your preference has been updated!', 'success')
         return redirect(url_for('intro_page'))
 
-    return render_template('intro.html', form=form, money=current_user.money, practice=current_user.practice)
+    return render_template('intro.html', form=form, money=current_user.money, treats=current_user.treats, shopping=current_user.shopping, 
+                           ltgoals=current_user.ltgoals, futureplans=current_user.futureplans, rewards=current_user.rewards, grades=current_user.grades, notfailing=current_user.notfailing, 
+                           deadlines=current_user.deadlines, competition=current_user.competition, recognition=current_user.recognition, mixture=current_user.mixture, mixture2=current_user.mixture2, 
+                           loveofsubject=current_user.loveofsubject, enjoyment=current_user.enjoyment, selfmotivation=current_user.selfmotivation, selflearning=current_user.selflearning, 
+                           satisfaction=current_user.satisfaction, selfcompassion=current_user.selfcompassion)
 
 @app.route('/log_page', methods=['GET', 'POST'])
 @login_required
@@ -141,7 +198,7 @@ def log_page():
         flash('Todo added successfully!', 'success')
         return redirect(url_for('log_page'))
     
-    return render_template('log.html', form=form, todo_form=todo_form, note_form=note_form, csrf_token_log=csrf_token_log, user_logs=user_logs, user_todo=user_todo, user_note=user_note)
+    return render_template('log.html', user_id=current_user.id, form=form, todo_form=todo_form, note_form=note_form, csrf_token_log=csrf_token_log, user_logs=user_logs, user_todo=user_todo, user_note=user_note)
 
 
 
@@ -374,24 +431,209 @@ def random_quote():
             another_quote_three = [line.strip() for line in file]
             quotethree = random.choice(another_quote_three)  # Ensure random quote selection
 
-    if current_user.practice: # This is for the practice button
-        # Random quote from practice.txt
-        file_path_practice = os.path.join(os.path.dirname(__file__), 'data/practice.txt')
-        with open(file_path_practice, 'r') as file:
-            practice_quotes = [line.strip() for line in file]
-            quote = random.choice(practice_quotes)  # Ensure random quote selection
+    if current_user.treats: 
+        file_path_treats = os.path.join(os.path.dirname(__file__), 'data/treatstop.txt')
+        with open(file_path_treats, 'r') as file:
+            treats_quotes = [line.strip() for line in file]
+            quote = random.choice(treats_quotes)  # Ensure random quote selection
 
-        # Random quote from practicesuccess.txt
-        file_path_practice_success = os.path.join(os.path.dirname(__file__), 'data/practicetwo.txt')
-        with open(file_path_practice_success, 'r') as file:
-            practice_success_quotes = [line.strip() for line in file]
-            quotetwo = random.choice(practice_success_quotes)  # Ensure random quote selection
+        file_path_treats_success = os.path.join(os.path.dirname(__file__), 'data/treatsuccess.txt')
+        with open(file_path_treats_success, 'r') as file:
+            treats_success_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(treats_success_quotes)  # Ensure random quote selection
 
         # Random quote from practiceencourage.txt
-        file_path_practice_encourage = os.path.join(os.path.dirname(__file__), 'data/practicethree.txt')
-        with open(file_path_practice_encourage, 'r') as file:
-            practice_encourage_quotes = [line.strip() for line in file]
-            quotethree = random.choice(practice_encourage_quotes)  # Ensure random quote selection
+        file_path_treats_encourage = os.path.join(os.path.dirname(__file__), 'data/treatencourage.txt')
+        with open(file_path_treats_encourage, 'r') as file:
+            treats_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(treats_encourage_quotes)  # Ensure random quote selection
+
+    if current_user.shopping: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_shopping = os.path.join(os.path.dirname(__file__), 'data/shoppingstop.txt')
+        with open(file_path_shopping, 'r') as file:
+            shopping_quotes = [line.strip() for line in file]
+            quote = random.choice(shopping_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_shopping_success = os.path.join(os.path.dirname(__file__), 'data/shoppingsuccess.txt')
+        with open(file_path_shopping_success, 'r') as file:
+            shopping_success_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(shopping_success_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_shopping_encourage = os.path.join(os.path.dirname(__file__), 'data/shoppingencourage.txt')
+        with open(file_path_shopping_encourage, 'r') as file:
+            shopping_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(shopping_encourage_quotes)  # Ensure random quote selection
+
+    if current_user.ltgoals: # This is for the practice button
+        file_path_ltgoals = os.path.join(os.path.dirname(__file__), 'data/ltgoalsstop.txt')
+        with open(file_path_ltgoals, 'r') as file:
+            ltgoals_quotes = [line.strip() for line in file]
+            quote = random.choice(ltgoals_quotes)  # Ensure random quote selection
+
+        file_path_ltgoals_success = os.path.join(os.path.dirname(__file__), 'data/ltgoalssuccess.txt')
+        with open(file_path_ltgoals_success, 'r') as file:
+            ltgoals_success_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(ltgoals_success_quotes)  # Ensure random quote selection
+
+        file_path_ltgoals_encourage = os.path.join(os.path.dirname(__file__), 'data/ltgoalsencourage.txt')
+        with open(file_path_ltgoals_encourage, 'r') as file:
+            ltgoals_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(ltgoals_encourage_quotes)  # Ensure random quote selection
+
+    if current_user.futureplans: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_futureplans = os.path.join(os.path.dirname(__file__), 'data/futureplansstop.txt')
+        with open(file_path_futureplans, 'r') as file:
+            futureplans_quotes = [line.strip() for line in file]
+            quote = random.choice(futureplans_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_futureplans_success = os.path.join(os.path.dirname(__file__), 'data/futureplanssuccess.txt')
+        with open(file_path_futureplans_success, 'r') as file:
+            futureplans_success_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(futureplans_success_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_futureplans_encourage = os.path.join(os.path.dirname(__file__), 'data/futureplansencourage.txt')
+        with open(file_path_futureplans_encourage, 'r') as file:
+            futureplans_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(futureplans_encourage_quotes)  # Ensure random quote selection
+    
+    if current_user.rewards: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_rewards = os.path.join(os.path.dirname(__file__), 'data/rewardsstop.txt')
+        with open(file_path_rewards, 'r') as file:
+            rewards_quotes = [line.strip() for line in file]
+            quote = random.choice(rewards_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_rewards_success = os.path.join(os.path.dirname(__file__), 'data/rewardssuccess.txt')
+        with open(file_path_rewards_success, 'r') as file:
+            rewards_success_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(rewards_success_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_rewards_encourage = os.path.join(os.path.dirname(__file__), 'data/rewardsencourage.txt')
+        with open(file_path_rewards_encourage, 'r') as file:
+            rewards_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(rewards_encourage_quotes)  # Ensure random quote selection
+    
+    if current_user.grades: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_grades = os.path.join(os.path.dirname(__file__), 'data/gradesstop.txt')
+        with open(file_path_grades, 'r') as file:
+            grades_quotes = [line.strip() for line in file]
+            quote = random.choice(grades_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_grades_success = os.path.join(os.path.dirname(__file__), 'data/gradessuccess.txt')
+        with open(file_path_grades_success, 'r') as file:
+            grades_success_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(grades_success_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_grades_encourage = os.path.join(os.path.dirname(__file__), 'data/gradesencourage.txt')
+        with open(file_path_grades_encourage, 'r') as file:
+            grades_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(grades_encourage_quotes)  # Ensure random quote selection
+    
+    if current_user.notfailing: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_notfailing = os.path.join(os.path.dirname(__file__), 'data/notfailingstop.txt')
+        with open(file_path_notfailing, 'r') as file:
+            notfailing_quotes = [line.strip() for line in file]
+            quote = random.choice(notfailing_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_notfailing_success = os.path.join(os.path.dirname(__file__), 'data/notfailingsuccess.txt')
+        with open(file_path_notfailing_success, 'r') as file:
+            notfailing_success_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(notfailing_success_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_notfailing_encourage = os.path.join(os.path.dirname(__file__), 'data/notfailingencourage.txt')
+        with open(file_path_notfailing_encourage, 'r') as file:
+            notfailing_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(notfailing_encourage_quotes)  # Ensure random quote selection
+
+    if current_user.deadlines: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_deadlines = os.path.join(os.path.dirname(__file__), 'data/deadlinesstop.txt')
+        with open(file_path_deadlines, 'r') as file:
+            deadlines_quotes = [line.strip() for line in file]
+            quote = random.choice(deadlines_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_deadlines_success = os.path.join(os.path.dirname(__file__), 'data/deadlinessuccess.txt')
+        with open(file_path_deadlines_success, 'r') as file:
+            deadlines_success_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(deadlines_success_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_deadlines_encourage = os.path.join(os.path.dirname(__file__), 'data/deadlinesencourage.txt')
+        with open(file_path_deadlines_encourage, 'r') as file:
+            deadlines_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(deadlines_encourage_quotes)  # Ensure random quote selection
+
+    if current_user.competition: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_competition = os.path.join(os.path.dirname(__file__), 'data/competitionstop.txt')
+        with open(file_path_competition, 'r') as file:
+            competition_quotes = [line.strip() for line in file]
+            quote = random.choice(competition_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_competition_success = os.path.join(os.path.dirname(__file__), 'data/competitionsuccess.txt')
+        with open(file_path_competition_success, 'r') as file:
+            competition_success_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(competition_success_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_competition_encourage = os.path.join(os.path.dirname(__file__), 'data/competitionencourage.txt')
+        with open(file_path_competition_encourage, 'r') as file:
+            competition_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(competition_encourage_quotes)  # Ensure random quote selection
+
+    if current_user.recognition: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_recognition = os.path.join(os.path.dirname(__file__), 'data/recognitionstop.txt')
+        with open(file_path_recognition, 'r') as file:
+            recognition_quotes = [line.strip() for line in file]
+            quote = random.choice(recognition_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_recognition_success = os.path.join(os.path.dirname(__file__), 'data/recognitionsuccess.txt')
+        with open(file_path_recognition_success, 'r') as file:
+            recognition_success_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(recognition_success_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_recognition_encourage = os.path.join(os.path.dirname(__file__), 'data/recognitionencourage.txt')
+        with open(file_path_recognition_encourage, 'r') as file:
+            recognition_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(recognition_encourage_quotes)  # Ensure random quote selection
+
+    if current_user.mixture: # This is for the practice button
+        # Random quote from practice.txt
+        file_path_mixture = os.path.join(os.path.dirname(__file__), 'data/mixturestop.txt')
+        with open(file_path_mixture, 'r') as file:
+            mixture_quotes = [line.strip() for line in file]
+            quote = random.choice(mixture_quotes)  # Ensure random quote selection
+
+        # Random quote from practicesuccess.txt
+        file_path_mixture_success = os.path.join(os.path.dirname(__file__), 'data/mixturesuccess.txt')
+        with open(file_path_mixture_success, 'r') as file:
+            shopping_mixture_quotes = [line.strip() for line in file]
+            quotetwo = random.choice(shopping_mixture_quotes)  # Ensure random quote selection
+
+        # Random quote from practiceencourage.txt
+        file_path_mixture_encourage = os.path.join(os.path.dirname(__file__), 'data/mixtureencourage.txt')
+        with open(file_path_mixture_encourage, 'r') as file:
+            mixture_encourage_quotes = [line.strip() for line in file]
+            quotethree = random.choice(mixture_encourage_quotes)  # Ensure random quote selection
 
     return jsonify({'quote': quote, 'quotetwo': quotetwo, 'quotethree': quotethree})
 

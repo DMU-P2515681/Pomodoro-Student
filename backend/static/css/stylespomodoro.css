@@ -1,8 +1,8 @@
 /* Pomodoro */
-/*body {
-    /*background: url("../images/background.jpg") no-repeat center center fixed;*/
-    /*background-size: cover;*/
-
+body {
+    background: url("../images/sketch4.jpg") no-repeat center center fixed;
+    background-size: cover;
+}
 
 .modal {
     z-index: 1050; 
@@ -30,7 +30,10 @@
 .clock-title {
     font-size: 64px;
     font-family: Arial, Helvetica, sans-serif;
-    color: black;
+    color: rgb(0, 0, 0);
+    font-size: 4vw;
+text-shadow: 3px 0 rgb(255, 162, 0), -2px 0 #5da8ff, 0 2px #5da8ff, 0 -2px #5da8ff,
+       1px 1px #5da8ff, -1px -1px #5da8ff, 1px -1px #5da8ff, -1px 1px#5da8ff;
 }
 
 .margin-top {
@@ -60,14 +63,14 @@
 }
 
 .flip-clock-wrapper ul li a div.up:after {
-    background-color: darkgrey;;
-    background-color: darkgrey;
+    background-color: rgb(255, 162, 0);
+    background-color: rgb(255, 162, 0);
 }
 
 .flip-clock-wrapper ul li a div div.inn {
     color: #fff;
     text-shadow: 0 1px 1px #555;
-    background-color: darkgrey;
+    background-color: rgb(255, 162, 0);
 }
 
 .session-clock, .break-clock {
@@ -79,7 +82,7 @@
     width: 64px;
     font-size: 36px;
     color: white;
-    background: darkgrey;;
+    background-color: rgb(255, 162, 0);
 }
 
 .margin-right {
@@ -90,7 +93,7 @@
     width: 225px;
     font-size: 36px;
     color: white;
-    background: darkgrey;;
+    background-color: rgb(255, 162, 0);
     font-family: Arial, Helvetica, sans-serif;
     margin: 10px 0;
 }
