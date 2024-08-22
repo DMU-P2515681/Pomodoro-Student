@@ -1,8 +1,135 @@
+
+
 /* Pomodoro */
 body {
     background: url("../images/sketch4.jpg") no-repeat center center fixed;
     background-size: cover;
 }
+
+@media only screen and (max-width: 1300px) {
+    .modal {
+        z-index: 1050; 
+      }
+      .modal-backdrop {
+        z-index: 1040; 
+      }
+      
+      html, body {
+        width: auto;
+        height: auto;
+        min-height: 100%;
+      }
+    
+    .title {
+        font-size: 128px;
+        font-family: Arial, Helvetica, sans-serif;
+        height: 200px;
+        width: 250px;
+        min-height: 200px;
+        line-height: 200px;
+        color: black;
+    }
+    
+    .clock-title {
+        font-size: 64px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: rgb(0, 0, 0);
+        font-size: 4vw;
+    text-shadow: 3px 0 rgb(255, 162, 0), -2px 0 #5da8ff, 0 2px #5da8ff, 0 -2px #5da8ff,
+           1px 1px #5da8ff, -1px -1px #5da8ff, 1px -1px #5da8ff, -1px 1px#5da8ff;
+    }
+    
+    .margin-top {
+        margin-top: 0;
+    }
+    
+    .row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 7vh; 
+            gap: 200px; 
+        }
+    
+    .row.margin-top {
+        gap: 8.9vw; 
+    }
+    
+    .flip-clock-divider .flip-clock-label {
+        font-size: 16px;
+        font-family: Arial, Helvetica, sans-serif;
+        color: black;
+    }
+    
+    .flip-clock-wrapper ul {
+        background: black;
+    }
+    
+    .flip-clock-wrapper ul li a div.up:after {
+        background-color: rgb(255, 162, 0);
+        background-color: rgb(255, 162, 0);
+    }
+    
+    .flip-clock-wrapper ul li a div div.inn {
+        color: #fff;
+        text-shadow: 0 1px 1px #555;
+        background-color: rgb(255, 162, 0);
+    }
+    
+    .session-clock, .break-clock {
+        display: inline-block;
+        width: auto;
+    }
+    
+    .btn-edit {
+        width: 64px;
+        font-size: 36px;
+        color: white;
+        background-color: rgb(255, 162, 0);
+    }
+    
+    .margin-right {
+        margin-right: 25px;
+    }
+    
+    .btn-main {
+        width: 225px;
+        font-size: 36px;
+        color: white;
+        background-color: rgb(255, 162, 0);
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 10px 0;
+    }
+    
+    .btn-main:hover {
+        color: white !important;
+        background: lightblue !important; 
+    }
+    
+    .btn-main:focus {
+        color: white !important;
+        outline: none;
+        background: lightblue !important; 
+    }
+    
+    .btn-edit:hover {
+        color: white !important;
+        background: lightblue!important;
+    }
+    
+    .btn-edit:focus {
+        color: white !important;
+        outline: none;
+        background: lightblue !important; 
+    }
+    
+    #credit{
+        font-size: 32px;
+        color: lightblue;
+        font-family: 'Covered By Your Grace', cursive;
+    }
+}
+
 
 .modal {
     z-index: 1050; 
@@ -125,3 +252,63 @@ text-shadow: 3px 0 rgb(255, 162, 0), -2px 0 #5da8ff, 0 2px #5da8ff, 0 -2px #5da8
     color: lightblue;
     font-family: 'Covered By Your Grace', cursive;
 }
+
+/* Default layout for larger screens */
+.col-md-5 {
+    flex: 0 0 41.666667%;
+    max-width: 41.666667%;
+}
+
+/* When the screen width is less than 1200px (large devices) */
+@media (max-width: 1199.98px) {
+    .col-md-5 {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+/* When the screen width is less than 992px (medium devices) */
+@media (max-width: 991.98px) {
+    .col-md-5 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* When the screen width is less than 768px (small devices) */
+@media (max-width: 767.98px) {
+    .col-md-5 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* When the screen width is less than 576px (extra small devices) */
+@media (max-width: 575.98px) {
+    .col-md-5 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* Tablets and smaller devices (max-width 1024px) */
+@media (max-width: 1024px) {
+    .clock-title {
+        font-size: 5vw; /* Increase font size for tablets */
+    }
+}
+
+/* Small screens (max-width 768px) */
+@media (max-width: 768px) {
+    .clock-title {
+        font-size: 6vw; /* Further increase for small screens */
+    }
+}
+
+/* Extra small screens (max-width 480px) */
+@media (max-width: 480px) {
+    .clock-title {
+        font-size: 8vw; /* Even larger font size for very small screens */
+    }
+}
+

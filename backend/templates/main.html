@@ -26,6 +26,30 @@
     left: 42.6%;
         }
 
+
+
+/* Smaller screens - move the button below all content */
+@media (max-width: 1200px) {
+    #modalTrigger {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin: 20px auto;
+        display: block;
+        width: 90%;
+        transform: none;
+    }
+}
+
+/* Extra small screens - button takes full width */
+@media (max-width: 768px) {
+    #modalTrigger {
+        width: 100%;
+        margin: 10px 0;
+        transform: none;
+    }
+}
+
         .hero2-container {
     display: flex;
     flex-direction: column;
@@ -50,6 +74,80 @@
       height: 50vh;
     }
     }
+
+    /* Portrait Mode - Ensures proper scaling in portrait orientation */
+@media only screen and (orientation: portrait) {
+    .hero2-container {
+        height: 50vh;
+    }
+    
+    .hero2-title {
+        font-size: 4vw; /* Increases font size for portrait mode */
+        max-width: 80%; /* Ensures text wraps within the screen width */
+    }
+}
+
+/* Tablets and smaller devices (max-width 1024px) */
+@media (max-width: 1024px) {
+    .hero2-title {
+        font-size: 3vw; /* Adjust font size for smaller devices */
+        max-width: 85%;
+    }
+}
+
+/* Small screens (max-width 768px) */
+@media (max-width: 768px) {
+    .hero2-title {
+        font-size: 5vw; /* Further increase font size for small screens */
+        padding: 2vw 4vw; /* Increase padding for readability */
+        max-width: 95%;
+    }
+}
+
+.custom-modal-background {
+    background-image: url('static/images/sketch4.jpg'); /* Replace with the correct path */
+    background-size: cover; /* Ensures the image covers the entire area */
+    background-position: center; /* Center the image */
+    color: white; /* Make sure the text is readable over the background */
+}
+
+.custom-modal-background p {
+    font-size: 1.2rem; /* Adjust the font size as needed */
+    padding: 2rem; /* Add some padding for better text spacing */
+}
+
+@media (max-width: 768px) {
+    .custom-modal-background p {
+        font-size: 1rem; /* Adjust font size for smaller screens */
+        padding: 1rem; /* Adjust padding for smaller screens */
+    }
+}
+
+.hero3-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    }
+    .hero3-title {
+    padding: 1vw 2vw;
+    font-size: 2vw;
+    text-shadow: 2px 0 #b9b6b6, -2px 0 #b9b6b6, 0 2px #b9b6b6, 0 -2px #b9b6b6,
+           1px 1px #b9b6b6, -1px -1px #b9b6b6, 1px -1px #b9b6b6, -1px 1px #b9b6b6;
+    border: 5px solid rgb(255, 0, 0);
+    border-radius: 25px;
+    font-weight: bold;
+    font-family: "PT Sans"
+    
+    }
+    
+    
+    @media only screen and (orientation:portrait) {
+    .hero3-container {
+      height: 50vh;
+    }
+    }
+
     </style>
 </head>
 <body id="body">
@@ -116,14 +214,14 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                        <h1 class="modal-title fs-5" style="color: orange;" id="exampleModalLabel">KEEP GOING!</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                       <p id="modal-quote3">{{ quotethree }}</p>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Thank you!</button>
+                        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Thank you!</button>
                     </div>
                 </div>
             </div>
@@ -138,14 +236,14 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="exampletwoModalLabel">Modal title</h1>
+                        <h1 class="modal-title fs-5" style="color: green;" id="exampletwoModalLabel">COMPLETED!</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                       <p id="modal-quote2">{{ quotetwo }}</p>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Thank you!</button>
+                        <button type="button" class="btn btn-success" data-bs-dismiss="modal">Thank you!</button>
                     </div>
                 </div>
             </div>
@@ -160,15 +258,15 @@
             <div class="modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h1 class="modal-title fs-5" id="examplethreeModalLabel">Modal title</h1>
+                        <h1 class="modal-title fs-5" style="color: red;" id="examplethreeModalLabel"><b>DON'T STOP!</b></h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
                         <p id="modal-quote">{{ quote }}</p>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-primary btn-extra" data-bs-dismiss="modal">Continue Working</button>
-                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Quit</button>
+                        <button type="button" class="btn btn-success btn-extra" data-bs-dismiss="modal">Continue Working</button>
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Quit</button>
                     </div>
                 </div>
             </div>
@@ -184,11 +282,45 @@
     <div class="modal-dialog modal-fullscreen">
         <div class="modal-content">
             <div class="modal-header">
-                <h1 class="modal-title fs-4" id="welcomeModalLabel">Welcome!</h1>
+                <div class="hero3-container">
+                    <h1 class="text-body-emphasis hero3-title"  id="welcomeModalLabel">WELCOME TO POMODORO STUDENT!</h1>
+
+                  </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
-                <p>Welcome to our platform! We're glad to have you here.</p>
+            <div class="modal-body custom-modal-background">
+                <p style="color: black; text-align: center; max-width: 1000px; margin: 0 auto; line-height: 1.6;">
+                    Pomodoro Student is a Pomodoro Productivity website application specifically designed to reduce procrastination among students, enhance motivation, mental health, and organizational skills. <br> <br>
+                    It differs from existing Pomodoro apps as it includes a personalized aspect, including motivation-type specific encouraging messages that will appear while the user is studying, sound, productivity logs, mental health, and extra external resources.
+                </p>
+                <p style="color: rgb(255, 170, 0); text-align: center; max-width: 1000px; margin: 0 auto; line-height: 1.6;"><b><u>
+                    HOW TO USE 
+                </u></b></p>
+                <p style="color: black; text-align: center; max-width: 1000px; margin: 0 auto; line-height: 1.6; font-size: medium;">
+                    <b>INTRODUCTION PAGE:</b> <br> 
+                    Navigate to this page <b>BEFORE</b> you start your session.
+                    Featured are a range of buttons with topics that studies show, motivates people who belong to the category of either Intrinsic or Extrinsic Motivation. <br>
+                    Click whichever topic you know will motivate you to study. You can only click <b>one</b> at a time.<br>
+                    Whichever button you click will be related to the messages in the pop ups shown on the <b>homepage</b> when you start your session.<br>
+                </p>
+                <p style="color: black; text-align: center; max-width: 1000px; margin: 0 auto; line-height: 1.6; font-size: medium;">
+                    <b>HOMEPAGE:</b> <br> 
+                    Press <b>START</b> to begin your session. <br>
+                    You will receive motivational, pop up quotes when you try to end your session, every 5 minutes and at the end of your session.<br>
+                    At the end of the session you'll receive an alert that you've completed it. <br>
+                    There are a range of background sounds to choose from to help you study...recommended by students!<br>
+                    Feel free to click on the "Welcome to Pomodoro Student" button again to view <b>HOW TO USE.</b>
+                </p>
+
+                <p style="color: black; text-align: center; max-width: 1000px; margin: 0 auto; line-height: 1.6; font-size: medium;">
+                    <b>PRODUCTIVITY LOGS AND MENTAL HEALTH PAGES:</b> <br> 
+                    The <b>Productivity Logs</b> page features different ways to manage your time and organization whether its making notes, study diaries or todo lists. <br>
+                    The <b>Mental Health</b> page features a range or resources that students recommended to help you cope with academic stress and to make your time in education smoother.
+                </p>
+
+                <p style="color: rgb(241, 0, 0); text-align: center; max-width: 1000px; margin: 0 auto; line-height: 1.6;">
+                    <b>Happy Studying!</b>
+                </p>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Thank you!</button>
@@ -354,6 +486,11 @@ exampleModal.addEventListener('show.bs.modal', function (event) {
 });
 
     </script>
+
+
+
+
+
 
 </body>
 </html>

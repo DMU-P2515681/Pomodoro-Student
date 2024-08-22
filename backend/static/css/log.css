@@ -189,3 +189,87 @@ font-family: "PT Sans"
     .custom-table-striped tr:nth-child(odd) {
         background-color: #ffffff; /* White */
     }
+
+
+    /* Adjusting the log table to be responsive */
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: #212529;
+    border-collapse: collapse;
+}
+
+.table th,
+.table td {
+    padding: 0.75rem;
+    vertical-align: top;
+    border-top: 1px solid #dee2e6;
+}
+
+.table thead th {
+    vertical-align: bottom;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table tbody + tbody {
+    border-top: 2px solid #dee2e6;
+}
+
+@media (max-width: 768px) {
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (max-width: 576px) {
+    .table th,
+    .table td {
+        padding: 0.5rem;
+        font-size: 0.9rem; /* Smaller font size for small screens */
+    }
+}
+
+.adjust {
+  display: block;
+  font-size: 1rem; /* Base font size */
+  text-align: center;
+  padding: 1rem;
+  margin: 1rem 0;
+  background-color: #8d8d8d;
+  color: #212529;
+  border-radius: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .adjust {
+      font-size: 0.9rem; /* Slightly smaller font size */
+      padding: 0.75rem;
+  }
+
+  .hero-container h1 {
+      font-size: 3vw; /* Adjust title size for smaller screens */
+  }
+
+  img {
+      max-width: 100px; /* Reduce image size on smaller screens */
+      margin-bottom: -5vw;
+  }
+}
+
+@media (max-width: 576px) {
+  .adjust {
+      font-size: 0.8rem; /* Even smaller font size */
+      padding: 0.5rem;
+  }
+
+  .hero-container h1 {
+      font-size: 4vw; /* Further adjust title size */
+  }
+
+  img {
+      max-width: 80px; /* Further reduce image size */
+      margin-bottom: -3vw;
+  }
+}
+

@@ -47,26 +47,26 @@
 </head>
 <body>
     <header>
-        <div class="container my-5 ">
-            <div class="p-5 text-center bg-body-tertiary custom-background rounded-3">
-                <img src="{{ url_for('static', filename='images/book2.png') }}" 
+        
+
+<div class="container my-5 ">
+    <div class="p-5 text-center bg-body-tertiary custom-background rounded-3">
+        <img src="{{ url_for('static', filename='images/book2.png') }}" 
              alt="Your Image Description" 
              class="img-fluid d-block mx-auto" 
-             style="max-width: 150px; margin-bottom: -7vw;"> <!-- Reduced margin -->
-              <svg class="bi mt-4 mb-3" style="color: var(--bs-indigo);" width="100" height="100"><use xlink:href="#bootstrap"/></svg>
-              <div class="hero-container">
-              <h1 class="text-body-emphasis hero-title">{{ current_user.username }}'s LOG BOOK</h1>
-            </div>
-              <p class="col-lg-8 mx-auto fs-5 text-muted">
-                <p>
-                    <span class="badge text-bg-light fs-6 fs-md-5 fs-lg-4">
-                        Time Management and Organization is really important. <br>
-                        Studies show that organizing your time can result in a reduction in procrastination.
-                    </span>
-                </p>             
-            </p>
-            </div>
-          </div>
+             style="max-width: 150px; margin-bottom: -7vw;">
+        <svg class="bi mt-4 mb-3" style="color: var(--bs-indigo);" width="100" height="100"><use xlink:href="#bootstrap"/></svg>
+        <div class="hero-container">
+            <h1 class="text-body-emphasis hero-title">{{ current_user.username }}'s LOG BOOK</h1>
+        </div>
+        <div class="col-lg-8 mx-auto fs-5 text-muted">
+            <span class="text-bg-light fs-6 fs-md-5 fs-lg-4 adjust"><b>
+                Time Management and Organization is really important. <br>
+                Studies show that organizing your time can result in a reduction in procrastination.
+            </b></span>
+        </div>
+    </div>
+</div>
           
           <div class="b-example-divider"></div>
     </header>
@@ -145,6 +145,7 @@
     <div class="p-5 text-center bg-body-tertiary">
       <div class="container py-5 custom2-background ">
         <p class="col-lg-8 mx-auto lead">
+            <div class="table-responsive">
             <table class="table table-striped table-hover table-bordered table-sm custom-table-striped" style="width: 100%; margin: 0 auto; text-align: center;">
                 <thead>
                     <tr>
@@ -174,6 +175,7 @@
             
                           
                     </tr>
+                </div>
                 
                     <div class="modal fade" id="editLogModal-{{ log.log_id  }}" tabindex="-1" aria-labelledby="editLogModalLabel-{{ log.log_id  }}" aria-hidden="true">
                         <div class="modal-dialog modal-lg">

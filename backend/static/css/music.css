@@ -6,24 +6,56 @@
 	font-family: 'poppins',sans-serif;
 }
 
+/* Default layout - music player beside the timers */
 .main {
-    overflow: hidden;
-    height: 40vh; 
-    width: 20%; 
-    display: flex;
-    align-items: center;
-    justify-content: center; 
-    flex-direction: column;
-    border-radius: 20px;
-    background: linear-gradient(to bottom right, #007bff, #006eff);
-    box-shadow: 0.1px 4px 8px 4px rgba(0, 0, 0, 0.5);
-    position: absolute;
-    top: 25%;
-    left: 43%;
-    margin-top: -50px;
-    margin-left: -50px;
-
+  overflow: hidden;
+  height: 40vh; 
+  width: 20%; 
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  flex-direction: column;
+  border-radius: 20px;
+  background: linear-gradient(to bottom right, #007bff, #006eff);
+  box-shadow: 0.1px 4px 8px 4px rgba(0, 0, 0, 0.5);
+  position: absolute;
+  top: 25%;
+  left: 43%;
+  margin-top: -50px;
+  margin-left: -50px;
 }
+
+/* Smaller screens - stack the music player under the timers */
+@media (max-width: 1200px) {
+  .main {
+      position: relative;
+      top: auto;
+      left: auto;
+      margin: 20px auto;
+      width: 90%;
+      height: auto;
+  }
+
+  .row {
+      flex-direction: column;
+  }
+
+  .col-md-5 {
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 20px;
+  }
+}
+
+/* Extra small screens - music player takes full width */
+@media (max-width: 768px) {
+  .main {
+      width: 100%;
+      height: auto;
+      margin: 10px 0;
+  }
+}
+
 
 
 
