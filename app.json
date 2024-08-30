@@ -1,13 +1,19 @@
 {
-    "buildpacks": [
-      {"url": "heroku/python"}
-    ],
-    "environments": {
-      "test": {
-        "scripts": {
-          "test": "nose2"
+  "buildpacks": [
+    {"url": "heroku/python"}
+  ],
+  "environments": {
+    "test": {
+      "formation": {
+        "test": {
+          "quantity": 1,
+          "size": "standard-1x" 
         }
+      },
+      "scripts": {
+        "test-setup": "pip install -r requirements.txt",
+        "test": "nose2"
       }
     }
   }
-  
+}
