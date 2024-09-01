@@ -1,5 +1,5 @@
-from backend.forms import RegistrationForm
-from unittest.mock import patch, Mock
+from ..forms import RegistrationForm
+from unittest.mock import patch
 
 def test_successful_registration():
     with patch('backend.models.User.query.filter_by') as mock_query:
