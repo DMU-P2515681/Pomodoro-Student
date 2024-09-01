@@ -24,6 +24,10 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Set PYTHONPATH # Add this step to ensure Python can find the backend module
+        run: |
+          echo "PYTHONPATH=$PYTHONPATH:$(pwd)" >> $GITHUB_ENV
+
       - name: Install dependencies
         working-directory: ./ # Set the working directory to the root of your project
         run: |
