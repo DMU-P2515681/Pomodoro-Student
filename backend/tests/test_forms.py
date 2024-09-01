@@ -1,4 +1,4 @@
-from ..forms import RegistrationForm
+from backend.forms import RegistrationForm
 from unittest.mock import patch
 
 def test_successful_registration():
