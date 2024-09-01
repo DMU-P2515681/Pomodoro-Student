@@ -1,2 +1,2 @@
 web: gunicorn run:app
-test: nose2
+test: pytest
