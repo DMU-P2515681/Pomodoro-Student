@@ -35,8 +35,7 @@ app.config['SQLALCHEMY_DATABASE_URI'] = uri
 db = SQLAlchemy(app)
 csrf = CSRFProtect(app)
 
-from backend import views
-from backend.models import User
+from app import views
 
 # @app.shell_context_processor
 # def make_shell_context():

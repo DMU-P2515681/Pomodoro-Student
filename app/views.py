@@ -1,8 +1,8 @@
 import hmac
 from flask import Flask, render_template, url_for, flash, redirect, request, jsonify
-from .forms import LogbookForm, LoginForm, NoteForm, RegistrationForm, TodoForm, ToggleActiveForm
-from .models import Log, Notes, Todo, User
-from . import app, db
+from app.forms import LogbookForm, LoginForm, NoteForm, RegistrationForm, TodoForm, ToggleActiveForm
+from app.models import Log, Notes, Todo, User
+from app import app, db
 from urllib.parse import urlsplit
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import login_user, current_user, logout_user, login_required
