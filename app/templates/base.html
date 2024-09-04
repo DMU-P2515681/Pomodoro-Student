@@ -47,6 +47,7 @@
           <li><a class="menu__item2" href="{{ url_for('intro_page') }}">{{ current_user.username }}'s INTRODUCTION</a></li>
           <li><a class="menu__item3" href="{{ url_for('log_page') }}">{{ current_user.username }}'s PRODUCTIVITY LOGS</a></li>
           <li><a class="menu__item4" href="{{ url_for('mh_page') }}">MENTAL HEALTH</a></li>
+          <li><a class="menu__item4" href="{{ url_for('resource_page') }}">RESOURCES</a></li>
           <li><a class="menu__item5" href="{{ url_for('logout') }}">LOGOUT {{ current_user.username }}</a></li>
           <li>
             <a class="menu__item6">
@@ -70,6 +71,39 @@
       <main>
         {% block content %}{% endblock %}
       </main>
+      <button id="modalTrigger" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" style="display: none;">
+        Launch demo modal
+    </button>
+    
+    <!-- Modal -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" style="color: red;" id="exampleModalLabel"><b>DON'T STOP!</b></h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modal-quote">{{ quote }}</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Continue Working</button>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Quit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {% if show_modal %}
+    <script>
+        window.onload = function() {
+            var triggerButton = document.getElementById('modalTrigger');
+            if (triggerButton) {
+                triggerButton.click();
+            }
+        };
+    </script>
+    {% endif %}
       <script>
         function myFunction() {
           var element = document.body;

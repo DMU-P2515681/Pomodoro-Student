@@ -68,3 +68,7 @@ class NoteForm(FlaskForm):
 class TodoForm(FlaskForm):
     task = StringField('New Task')  # Make sure the field name matches across your form, model, and template
     submit = SubmitField('Add Task')
+
+class SubjectForm(FlaskForm):
+    subject = StringField('Enter the subject you are studying')
+    submit = SubmitField('Submit')

@@ -27,8 +27,10 @@ class User(db.Model, UserMixin):
     satisfaction = db.Column(db.Boolean, nullable=False, default=False)
     selfcompassion = db.Column(db.Boolean, nullable=False, default=False)
     mixture2 = db.Column(db.Boolean, nullable=False, default=False)
+    subject = db.Column(db.String(150), nullable=True)  # Add subject field
     logs = db.relationship('Log', backref='user', lazy=True)
     notes = db.relationship('Notes', backref='user', lazy=True)
+
     
 
     def set_password(self, password):

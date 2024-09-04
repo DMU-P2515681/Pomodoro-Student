@@ -544,6 +544,27 @@
         
 
         <hr class="featurette-divider">
+        <button id="modalTrigger" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            Click: Benefits Of Studying {{subject|title }}
+        </button>
+         <!-- Modal -->
+      <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" style="color: red;" id="exampleModalLabel"><b>DON'T STOP!</b></h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="modal-quote">{{ quote }}</p>
+                </div>
+                <div class="modal-footer">
+                  <button type="button" class="btn btn-success" data-bs-dismiss="modal">Thank you!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr class="featurette-divider">
         <footer class="container">
             <p class="float-end"><a href="#" class="btn btn-outline-info" style="color: rgb(0, 0, 0); text-decoration: none;">BACK TO TOP</a></p>
             <p>&copy; 2024 Pomodoro Student &middot;</p>

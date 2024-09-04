@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-md-flex flex-md-equal w-100 my-md-3 ps-md-3">
+    <div class="bg-body-tertiary me-md-3 pt-3 px-3 pt-md-5 px-md-5 text-center overflow-hidden">
+        <div class="my-3 p-3">
+            <h2>WHAT SUBJECT ARE YOU STUDYING?</h2>
+        </div>
+        <div class="bg-body-tertiary shadow-sm mx-auto button-container custom5-background">
+            <div class="container">
+                <h1>Specify Your Subject</h1>
+                <form method="POST" action="{{ url_for('resource_page') }}">
+                    {{ subject_form.hidden_tag() }}
+                    <div class="mb-3">
+                        {{ subject_form.subject.label(class="form-label") }}
+                        {{ subject_form.subject(class="form-control") }}
+                    </div>
+                    <div class="mb-3">
+                        {{ subject_form.submit(class="btn btn-primary") }}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button id="modalTrigger" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal" style="display: none;">
+    Launch demo modal
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" style="color: red;" id="exampleModalLabel"><b>DON'T STOP!</b></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p id="modal-quote">{{ quote }}</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" data-bs-dismiss="modal">Continue Working</button>
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Quit</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if show_modal %}
+<script>
+    window.onload = function() {
+        var triggerButton = document.getElementById('modalTrigger');
+        if (triggerButton) {
+            triggerButton.click();
+        }
+    };
+</script>
+{% endif %}
+
+{% endblock %}

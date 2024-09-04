@@ -5,8 +5,9 @@
 }
 
 .thebuttontwo {
-    margin-top: 30vh;
+  margin-top: 5vh; /* Reduced for better handling on smaller screens */
 }
+
 
 .card {
     margin-left: 4vw;
@@ -111,31 +112,34 @@ h2 {
     justify-content: space-evenly;
     align-items: center;
     width: 80%;
-    height: 300px;
     border-radius: 21px 21px 0 0;
     padding: 20px;
+    height: auto; /* Remove fixed height */
 }
 
+
+
+
 .button-form {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    align-items: center;
-    height: 100%;
-    width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 100%; /* Make the form fill the container */
+  width: 100%;
 }
 
 .button-form button {
-    flex: 1 1 45%;
-    margin: 5px;
-    max-width: 45%;
+  flex: 1 1 45%; /* Ensure buttons take up space based on the number of buttons */
+  margin: 5px;
+  max-width: 45%; /* Adjust the width to fit inside the container */
 }
 
 @media (max-width: 768px) {
-    .button-form button {
-        flex: 1 1 100%;
-        max-width: 100%;
-    }
+  .button-form button {
+      flex: 1 1 100%; /* Make buttons full-width on smaller screens */
+      max-width: 100%;
+  }
 }
 
   
