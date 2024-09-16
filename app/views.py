@@ -1,6 +1,6 @@
 import hmac
 from flask import Flask, render_template, url_for, flash, redirect, request, jsonify
-from app.forms import LogbookForm, LoginForm, NoteForm, RegistrationForm, SubjectForm, TodoForm, ToggleActiveForm
+from app.forms import LogbookForm, LoginForm, MoodForm, NoteForm, RegistrationForm, SubjectForm, TodoForm, ToggleActiveForm
 from app.models import Log, Notes, Todo, User
 from app import app, db
 from urllib.parse import urlsplit
@@ -88,7 +88,7 @@ def subject_function():
         if 'maths' in current_user.subject:
             file_name = 'maths.txt'
         elif 'statistics' in current_user.subject:
-            file_name = 'statistics.txt'
+            file_name = 'maths.txt'
         else:
             file_name = 'default.txt'  # Use a default file if no match
 
@@ -107,11 +107,37 @@ def subject_function():
 
 
 
+def mood_function():
+    mood = current_user.mood  # Assuming the subject is already set in the user profile
+
+    if current_user.mood:
+        if 'happy' in current_user.mood:
+            file_name = 'happy.txt'
+        elif 'content' in current_user.mood:
+            file_name = 'happy.txt'
+        else:
+            file_name = 'default2.txt'  # Use a default file if no match
+
+        # Read the content of the file to display in the modal
+        file_path = os.path.join(os.path.dirname(__file__), f'data/{file_name}')
+        try:
+            with open(file_path, 'r') as file:
+                quote2 = file.read().strip()  # Read the entire content and strip any extra whitespace
+        except FileNotFoundError:
+            quote2 = "File not found. Please set a valid mood."
+    else:
+        mood = "Your Chosen Mood"
+        quote2 = "Please set a mood to find out more!"
+    
+    return mood, quote2
+
+
 @app.route('/intro_page', methods=['GET', 'POST'])
 @login_required
 def intro_page():
     form = ToggleActiveForm()
     subject_form = SubjectForm()
+    mood_form = MoodForm()
 
     if subject_form.validate_on_submit():
         if subject_form.subject.data:  # Add a check to ensure data exists
@@ -129,7 +155,23 @@ def intro_page():
     show_modal = request.args.get('show_modal', 'false').lower() == 'true'
 
   # Use the helper function to get subject and quote
-    subject, quote = subject_function()
+    subject, quote =subject_function()
+
+    if mood_form.validate_on_submit():
+        if mood_form.mood.data:  # Add a check to ensure data exists
+            mood = mood_form.mood.data.lower()
+
+        # Store the subject in the current_user object
+            current_user.mood = mood
+
+            db.session.commit()
+
+            flash(f'Mood {mood} set successfully!', 'success')
+            return redirect(url_for('intro_page'))
+
+
+  # Use the helper function to get subject and quote
+    mood, quote2 = mood_function()
 
 
     if form.validate_on_submit():
@@ -201,7 +243,7 @@ def intro_page():
     
     
 
-    return render_template('intro.html', subject_form=subject_form, show_modal=show_modal, subject=subject, quote=quote, form=form, money=current_user.money, treats=current_user.treats, shopping=current_user.shopping, 
+    return render_template('intro.html', subject_form=subject_form, show_modal=show_modal, subject=subject, quote=quote, mood_form=mood_form, quote2=quote2, mood=mood, form=form, money=current_user.money, treats=current_user.treats, shopping=current_user.shopping, 
                            ltgoals=current_user.ltgoals, futureplans=current_user.futureplans, rewards=current_user.rewards, grades=current_user.grades, notfailing=current_user.notfailing, 
                            deadlines=current_user.deadlines, competition=current_user.competition, recognition=current_user.recognition, mixture=current_user.mixture, mixture2=current_user.mixture2, 
                            loveofsubject=current_user.loveofsubject, enjoyment=current_user.enjoyment, selfmotivation=current_user.selfmotivation, selflearning=current_user.selflearning, 
@@ -450,46 +492,27 @@ def complete_task(id):
 @app.route('/resource_page', methods=['GET', 'POST'])
 @login_required
 def resource_page():
-    subject_form = SubjectForm()
-
-    if subject_form.validate_on_submit():
-        subject = subject_form.subject.data.lower()
-
-        # Store the subject in the current_user object
-        current_user.subject = subject
-
-        db.session.commit()
-
-        flash(f'Subject {subject} set successfully!', 'success')
-        return redirect(url_for('resource_page', show_modal='true'))
-
-    show_modal = request.args.get('show_modal', 'false').lower() == 'true'
-
-# Determine which file to read based on the subject
-    if current_user.subject:
-        if 'maths' in current_user.subject:
-            file_name = 'maths.txt'
-        elif 'statistics' in current_user.subject:
-            file_name = 'maths.txt'
-        else:
-            file_name = 'default.txt'  # Use a default file if no match
-
-        # Read the content of the file to display in the modal
-        file_path = os.path.join(os.path.dirname(__file__), f'data/{file_name}')
-        try:
-            with open(file_path, 'r') as file:
-                quote = file.read().strip()  # Read the entire content and strip any extra whitespace
-        except FileNotFoundError:
-            quote = "File not found. Please set a valid subject."
+    subject, quote = subject_function()
+    
+    if 'maths' in subject:
+        return render_template('resource2_page.html', subject=subject, quote=quote)
+    elif 'statistics' in subject:
+        return render_template('default_page.html', subject=subject, quote=quote)
     else:
-        quote = "Please set a subject to get motivated!"
-    return render_template('resource_page.html', subject_form=subject_form, show_modal=show_modal, quote=quote)
-
+        return render_template('resource_page.html', subject=subject, quote=quote)
 
 @app.route('/mh_page', methods=['GET'])
 @login_required
 def mh_page():
-    return render_template('men_hea.html')
+    mood, quote2 = mood_function()
+    
+    if 'happy' in mood:
+        return render_template('mentalh1_page.html', mood=mood, quote2=quote2)
+    elif 'content' in mood:
+        return render_template('mentalh2_page.html', mood=mood, quote2=quote2)
+    else:
+        return render_template('men_hea.html', mood=mood, quote2=quote2)
+
 
 
 @app.route('/logout', methods=['GET'])

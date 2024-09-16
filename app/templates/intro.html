@@ -246,6 +246,29 @@ font-family: "PT Sans"
                   </div>
               </div>
           </div>
+          <div class="bg-body-tertiary me-md-3 pt-3 px-3 pt-md-5 px-md-5 text-center overflow-hidden">
+            <div class="my-3 p-3">
+                <h2>WHAT IS YOUR MOOD? HAPPY, SAD ETC? (One Word Only)</h2>
+            </div>
+            <div class="bg-body-tertiary shadow-sm mx-auto button-container custom5-background">
+                <div class="container">
+                    <h1>Specify Your Mood</h1>
+                    <form method="POST" action="{{ url_for('intro_page') }}">
+                        {{ mood_form.hidden_tag() }}
+                        <div class="mb-3">
+                            {{ mood_form.mood.label(class="form-label") }}
+                            {{ mood_form.mood(class="form-control") }}
+                        </div>
+                        <div class="mb-3">
+                            {{ mood_form.submit(class="btn btn-primary") }}
+                        </div>
+                    </form>
+                    <button id="modal2Trigger" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#moodModal">
+                      Click For Information On Mood: {{ mood|title }}
+                  </button>
+                </div>
+            </div>
+        </div>
       </div>
       
      
@@ -268,6 +291,30 @@ font-family: "PT Sans"
           </div>
       </div>
       
+
+        <!-- Modal -->
+        <div class="modal fade" id="moodModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog modal-xl">
+              <div class="modal-content">
+                  <div class="modal-header">
+                      <h1 class="modal-title fs-5" style="color: red;" id="exampleModalLabel"><b>DON'T STOP!</b></h1>
+                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                  </div>
+                  <div class="modal-body">
+                      <p id="modal-quote2">{{ quote2 }}</p>
+                  </div>
+                  <div class="modal-footer">
+                    <button type="button" class="btn btn-success" data-bs-dismiss="modal">Thank you!</button>
+                  </div>
+              </div>
+          </div>
+      </div>
+
+
+
+
+      
+
       {% if show_modal %}
       <script>
           window.onload = function() {
@@ -278,6 +325,7 @@ font-family: "PT Sans"
           };
       </script>
       {% endif %}
+
                 </body>
             </html>
             

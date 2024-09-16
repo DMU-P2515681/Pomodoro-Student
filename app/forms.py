@@ -46,7 +46,7 @@ class ToggleActiveForm(FlaskForm):
     submit_loveofsubject = SubmitField('Love of Subject')
     submit_enjoyment = SubmitField('Enjoyment')
     submit_selfmotivation = SubmitField('Self Motivation')
-    submit_selflearning = SubmitField('Self Motivation')
+    submit_selflearning = SubmitField('Self Learning')
     submit_satisfaction = SubmitField('Satisfaction')
     submit_selfcompassion = SubmitField('Self Compassion')
     submit_mixture2 = SubmitField('Mixture')
@@ -71,4 +71,8 @@ class TodoForm(FlaskForm):
 
 class SubjectForm(FlaskForm):
     subject = StringField('Enter the subject you are studying')
+    submit = SubmitField('Submit')
+
+class MoodForm(FlaskForm):
+    mood = StringField('Enter your current mood')
     submit = SubmitField('Submit')
