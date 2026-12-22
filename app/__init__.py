@@ -9,7 +9,7 @@ from flask_wtf.csrf import CSRFProtect
 
 app = Flask(__name__)
 api = Api(app)
-app.config['SECRET_KEY'] = b'WR#&f&+%78er0we=%799eww+#7^90-;s'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
 login = LoginManager(app)
 login.login_view = 'home_page'
 
